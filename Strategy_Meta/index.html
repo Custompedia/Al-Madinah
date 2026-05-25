@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Ads Strategy — SD Islam Al-Madinah</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F5EF;--bg2:#F0EBE0;--bg3:#E8E0CF;
+  --navy:#0E1F35;--navy2:#162C47;
+  --teal:#1B8B78;--teal-l:#22A890;--teal-dim:rgba(27,139,120,.08);--teal-b:rgba(27,139,120,.2);
+  --gold:#C08B1A;--gold-l:#D4A020;--gold-dim:rgba(192,139,26,.08);--gold-b:rgba(192,139,26,.2);
+  --text:#120E08;--muted:rgba(18,14,8,.45);--border:rgba(18,14,8,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold));z-index:300;width:0;transition:width .08s}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;padding:16px 56px;
+  background:rgba(248,245,239,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-brand{font-family:'Fraunces',serif;font-size:15px;font-weight:700;color:var(--navy)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;font-weight:500}
+.nav-links a:hover{color:var(--teal)}
+
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 80px 80px;position:relative;overflow:hidden}
+
+/* COVER */
+#cover{background:var(--navy);color:var(--bg);align-items:flex-start;justify-content:flex-end;padding-bottom:100px}
+.cover-decor{position:absolute;top:0;right:0;width:55%;height:100%;background:linear-gradient(135deg,rgba(27,139,120,.12) 0%,transparent 60%)}
+.cover-lines{position:absolute;bottom:0;left:0;right:0;height:40%;background:repeating-linear-gradient(0deg,rgba(248,245,239,.03) 0,rgba(248,245,239,.03) 1px,transparent 1px,transparent 48px)}
+.cover-inner{position:relative;z-index:2;max-width:720px}
+.c-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal-l);border:1px solid rgba(34,168,144,.25);padding:6px 16px;margin-bottom:32px;animation:fU .7s ease both}
+.c-title{font-family:'Fraunces',serif;font-size:clamp(54px,7.5vw,104px);font-weight:900;line-height:.88;color:var(--bg);animation:fU .7s ease .12s both}
+.c-title em{font-style:italic;color:var(--teal-l)}
+.c-desc{font-size:15px;color:rgba(248,245,239,.55);line-height:1.8;max-width:480px;margin-top:28px;animation:fU .7s ease .24s both}
+.c-line{width:40px;height:1px;background:var(--teal-l);opacity:.5;margin:32px 0;animation:fU .7s ease .36s both}
+.c-stats{display:flex;gap:48px;animation:fU .7s ease .48s both}
+.cs{text-align:left}
+.cs-n{font-family:'Fraunces',serif;font-size:48px;font-weight:900;color:var(--bg);line-height:1}
+.cs-n span{color:var(--teal-l)}
+.cs-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(248,245,239,.35);margin-top:6px}
+.c-foot{font-family:'DM Mono',monospace;font-size:9px;color:rgba(248,245,239,.15);letter-spacing:3px;text-transform:uppercase;margin-top:48px;animation:fU .7s ease .6s both}
+
+/* SECTION TITLES */
+.s-eye{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px}
+.s-eye.t{color:var(--teal)}
+.s-eye.g{color:var(--gold)}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(34px,4.5vw,54px);font-weight:700;line-height:1.05;margin-bottom:36px;color:var(--navy)}
+.hl-t{color:var(--teal)}
+.hl-g{color:var(--gold)}
+.s-bgn{position:absolute;top:100px;right:60px;font-family:'Fraunces',serif;font-size:160px;font-weight:900;color:rgba(18,14,8,.04);line-height:1;pointer-events:none}
+
+/* CARDS */
+.card{background:var(--bg);border:1px solid var(--border);padding:28px 26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--teal-b);transform:translateY(-3px)}
+.card-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.cl-t{color:var(--teal)}
+.cl-g{color:var(--gold)}
+.card h3{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.card p,.card li{font-size:13px;color:var(--muted);line-height:1.8}
+.card ul{padding-left:16px}
+.card li{margin-bottom:3px}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.g2-1{display:grid;grid-template-columns:2fr 1fr;gap:28px}
+
+/* PHASE CARDS (big) */
+.phase-pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);overflow:hidden}
+.phase-card{padding:0;border:none}
+.phase-hdr{padding:32px 32px 24px;border-bottom:1px solid var(--border)}
+.phase-hdr.teal{background:var(--navy)}
+.phase-hdr.gold{background:var(--bg2)}
+.ph-tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;border:1px solid;display:inline-block;margin-bottom:14px}
+.ph-tag-t{color:var(--teal-l);border-color:rgba(34,168,144,.3);background:rgba(34,168,144,.1)}
+.ph-tag-g{color:var(--gold);border-color:var(--gold-b);background:var(--gold-dim)}
+.ph-title{font-family:'Fraunces',serif;font-size:26px;font-weight:700;margin-bottom:4px}
+.ph-title.light{color:var(--bg)}
+.ph-title.dark{color:var(--navy)}
+.ph-sub{font-size:13px;line-height:1.7}
+.ph-sub.light{color:rgba(248,245,239,.5)}
+.ph-sub.dark{color:var(--muted)}
+.phase-body{padding:28px 32px}
+.divider-v{width:1px;background:var(--border);flex-shrink:0}
+
+/* SPEC LINES */
+.sl{display:flex;justify-content:space-between;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);gap:12px}
+.sl:last-child{border-bottom:none}
+.sl-k{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);flex-shrink:0;min-width:90px;padding-top:1px}
+.sl-v{font-size:13px;color:var(--text);text-align:right;line-height:1.6}
+.sl-v.t{color:var(--teal);font-family:'DM Mono',monospace}
+.sl-v.g{color:var(--gold);font-family:'DM Mono',monospace}
+
+/* COPY BLOCKS */
+.copy-blk{background:var(--bg2);border-left:3px solid var(--teal);padding:20px 24px;margin-top:16px}
+.copy-blk.gold{border-left-color:var(--gold)}
+.copy-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.copy-lbl.gold{color:var(--gold)}
+.copy-blk p{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--text);line-height:1.7}
+
+/* BUDGET BARS */
+.bar-section{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:14px}
+.bar-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--muted);width:108px;flex-shrink:0}
+.bar-track{flex:1;height:36px;background:var(--bg3);position:relative;overflow:hidden}
+.bar-fill{height:100%;display:flex;align-items:center;padding:0 12px;transition:width .4s ease}
+.bf-low{background:var(--teal-dim);border:1px solid var(--teal-b)}
+.bf-mid{background:var(--gold-dim);border:1px solid var(--gold-b)}
+.bf-high{background:rgba(14,31,53,.06);border:1px solid rgba(14,31,53,.15)}
+.bar-txt{font-family:'DM Mono',monospace;font-size:10px;white-space:nowrap}
+.bt-t{color:var(--teal)}
+.bt-g{color:var(--gold)}
+.bt-n{color:var(--navy)}
+.bar-amt{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);width:90px;text-align:right;flex-shrink:0}
+
+/* SUMMARY BOX */
+.sum-box{background:var(--navy);color:var(--bg);padding:36px 32px}
+.sb-title{font-family:'Fraunces',serif;font-size:22px;font-weight:700;margin-bottom:24px}
+.sb-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(248,245,239,.07)}
+.sb-row:last-child{border-bottom:none}
+.sb-k{font-size:12px;color:rgba(248,245,239,.45)}
+.sb-v{font-family:'DM Mono',monospace;font-size:12px;color:var(--bg)}
+.sb-v.t{color:var(--teal-l);font-size:15px}
+.sb-total{margin-top:20px;padding-top:16px;border-top:1px solid rgba(27,139,120,.4);display:flex;justify-content:space-between;align-items:flex-end}
+.sbt-k{font-size:12px;color:rgba(248,245,239,.6)}
+.sbt-v{font-family:'Fraunces',serif;font-size:32px;font-weight:900;color:var(--teal-l)}
+
+/* BADGES */
+.badge{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid}
+.badge-t{color:var(--teal);border-color:var(--teal-b);background:var(--teal-dim)}
+.badge-g{color:var(--gold);border-color:var(--gold-b);background:var(--gold-dim)}
+.badge-n{color:var(--navy);border-color:rgba(14,31,53,.2);background:rgba(14,31,53,.05)}
+
+/* TIMELINE */
+.tl-table{width:100%;border-collapse:collapse;margin-top:16px}
+.tl-table th{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:10px 14px;border-bottom:2px solid var(--border);text-align:left;color:var(--teal)}
+.tl-table th.g{color:var(--gold)}
+.tl-table td{padding:13px 14px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted);vertical-align:top}
+.tl-table td.date{font-family:'DM Mono',monospace;font-size:11px;color:var(--text);font-weight:500;white-space:nowrap}
+.tl-table td.date.g{color:var(--gold)}
+.tl-table tr.crit{background:rgba(192,139,26,.04)}
+.tl-table tr:hover td{background:rgba(27,139,120,.03)}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.kpi-card{background:var(--bg);padding:32px 28px;text-align:center}
+.kpi-num{font-family:'Fraunces',serif;font-size:56px;font-weight:900;line-height:1;color:var(--navy)}
+.kpi-num.t{color:var(--teal)}
+.kpi-num.g{color:var(--gold)}
+.kpi-lbl{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* CLOSING */
+#closing{background:var(--navy);align-items:center;justify-content:center;text-align:center;color:var(--bg)}
+.cl-inner{position:relative;z-index:2;max-width:680px}
+.cl-title{font-family:'Fraunces',serif;font-size:clamp(46px,6.5vw,84px);font-weight:900;line-height:.92;margin:24px 0}
+.cl-title em{font-style:italic;color:var(--teal-l)}
+.cl-sub{font-size:14px;color:rgba(248,245,239,.5);line-height:1.9;max-width:460px;margin:0 auto 36px}
+.cl-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cl-pill{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border:1px solid}
+.cp-t{color:var(--teal-l);border-color:rgba(34,168,144,.25);background:rgba(34,168,144,.08)}
+.cp-g{color:rgba(212,160,32,.8);border-color:rgba(212,160,32,.2);background:rgba(212,160,32,.06)}
+.cl-foot{font-family:'DM Mono',monospace;font-size:9px;color:rgba(248,245,239,.15);letter-spacing:3px;text-transform:uppercase;margin-top:52px}
+
+@keyframes fU{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){section{padding:80px 24px 60px}nav{padding:14px 24px}.nav-links{display:none}.g2,.g3,.g2-1,.kpi-row,.phase-pair{grid-template-columns:1fr}.s-bgn{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav>
+  <div class="nav-brand">SD Islam Al-Madinah × Custompedia</div>
+  <div class="nav-links">
+    <a href="#strategy">Strategi</a>
+    <a href="#budget">Budget</a>
+    <a href="#phases">Campaign</a>
+    <a href="#targeting">Targeting</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#kpi">Target</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-decor"></div>
+  <div class="cover-lines"></div>
+  <div class="cover-inner">
+    <div class="c-tag">Scope Meta Ads · Custompedia 2026</div>
+    <h1 class="c-title">Meta<br><em>Ads</em></h1>
+    <p class="c-desc">Strategi iklan Facebook & Instagram untuk mendukung penerimaan siswa baru SD Islam Al-Madinah — memanfaatkan momen SPMB secara tepat dan terukur.</p>
+    <div class="c-line"></div>
+    <div class="c-stats">
+      <div class="cs"><div class="cs-n">2<span>+</span></div><div class="cs-l">Campaign aktif</div></div>
+      <div class="cs"><div class="cs-n">50<span>+</span></div><div class="cs-l">Target inquiry/bln</div></div>
+      <div class="cs"><div class="cs-n">13</div><div class="cs-l">Juli — Deadline PMB</div></div>
+    </div>
+    <div class="c-foot">Disiapkan khusus untuk SD Islam Al-Madinah · Juni – Juli 2026</div>
+  </div>
+</section>
+
+<!-- STRATEGY OVERVIEW -->
+<section id="strategy" style="background:var(--bg)">
+  <div class="s-bgn">01</div>
+  <div class="s-eye t">Strategi</div>
+  <h2 class="s-title">Dua Campaign,<br><span class="hl-t">Dua Window SPMB</span></h2>
+  <div class="g2-1">
+    <div>
+      <p style="font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px">Ada dua momen paling kritis dalam kalender penerimaan siswa baru 2026: <strong style="color:var(--text)">pengumuman SPMB SD Negeri (6 Juni)</strong> dan <strong style="color:var(--text)">SPMB SMA Jawa Tengah (21 Juni)</strong>. Di kedua momen ini, orang tua yang anaknya tidak lolos masuk ke mode pencarian aktif dalam hitungan jam.</p>
+      <p style="font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:28px">Strategi kami: satu campaign untuk membangun nama <em>(Awareness)</em>, satu campaign untuk menggerakkan aksi langsung <em>(Click to WhatsApp)</em>. Keduanya berjalan bersamaan dan saling menguatkan.</p>
+      <div class="g2">
+        <div class="card" style="border-top:3px solid var(--teal)">
+          <div class="card-lbl cl-t">Campaign 1</div>
+          <h3>Awareness</h3>
+          <p>Membangun nama Al-Madinah di benak orang tua sebelum mereka butuh. Ketika SPMB diumumkan, nama Al-Madinah sudah familiar.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--gold)">
+          <div class="card-lbl cl-g">Campaign 2</div>
+          <h3>Click to WhatsApp</h3>
+          <p>Ketika orang tua panik setelah pengumuman SPMB, satu klik iklan langsung membuka WhatsApp — tidak ada hambatan, tidak ada langkah tambahan.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sum-box">
+      <div class="sb-title">Ringkasan Campaign</div>
+      <div class="sb-row"><span class="sb-k">Platform</span><span class="sb-v">Facebook + Instagram</span></div>
+      <div class="sb-row"><span class="sb-k">CTWA Mulai</span><span class="sb-v t">5 Juni 2026</span></div>
+      <div class="sb-row"><span class="sb-k">Awareness Mulai</span><span class="sb-v t">8 Juni 2026</span></div>
+      <div class="sb-row"><span class="sb-k">Selesai</span><span class="sb-v">13 Juli 2026</span></div>
+      <div class="sb-row"><span class="sb-k">Window Utama</span><span class="sb-v">6 Jun + 21 Jun</span></div>
+      <div class="sb-row"><span class="sb-k">PIC Ads</span><span class="sb-v">Daffa</span></div>
+      <div class="sb-total">
+        <span class="sbt-k">Total Periode</span>
+        <span class="sbt-v">~39 hari</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget" style="background:var(--bg2)">
+  <div class="s-bgn">02</div>
+  <div class="s-eye g">Distribusi Budget</div>
+  <h2 class="s-title">Budget Rp3 Juta —<br><span class="hl-g">Dioptimalkan di Momen Kritis</span></h2>
+  <div class="g2-1">
+    <div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px">Budget tidak dipakai rata setiap hari. Di hari pengumuman SPMB, kami naikkan hingga 3x lipat — karena di situlah peluang terbesar. Di hari lain kami hemat, sehingga total tetap dalam budget.</p>
+      <div class="bar-section">
+        <div class="bar-row">
+          <div class="bar-lbl">2–5 Jun</div>
+          <div class="bar-track"><div class="bar-fill bf-low" style="width:33%"><span class="bar-txt bt-t">CTWA Warm-up · Rp50rb/hari</span></div></div>
+          <div class="bar-amt">Rp 200rb</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">6–7 Jun 🔴</div>
+          <div class="bar-track"><div class="bar-fill bf-high" style="width:100%"><span class="bar-txt bt-n">SPMB SD — Rp150rb/hari (PUNCAK)</span></div></div>
+          <div class="bar-amt">Rp 300rb</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">8–14 Jun</div>
+          <div class="bar-track"><div class="bar-fill bf-low" style="width:33%"><span class="bar-txt bt-t">Awareness + CTWA · Rp50rb/hari</span></div></div>
+          <div class="bar-amt">Rp 350rb</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">15–20 Jun</div>
+          <div class="bar-track"><div class="bar-fill bf-low" style="width:20%"><span class="bar-txt bt-t">Awareness · Rp30rb/hari</span></div></div>
+          <div class="bar-amt">Rp 180rb</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">21 Jun 🔴</div>
+          <div class="bar-track"><div class="bar-fill bf-high" style="width:100%"><span class="bar-txt bt-n">SPMB SMA — Rp150rb/hari (PUNCAK)</span></div></div>
+          <div class="bar-amt">Rp 150rb</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">22–30 Jun</div>
+          <div class="bar-track"><div class="bar-fill bf-mid" style="width:53%"><span class="bar-txt bt-g">CTWA Intensif · Rp80rb/hari</span></div></div>
+          <div class="bar-amt">Rp 720rb</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">1–10 Jul 🚀</div>
+          <div class="bar-track"><div class="bar-fill bf-mid" style="width:67%"><span class="bar-txt bt-g">Final Sprint · Rp100rb/hari</span></div></div>
+          <div class="bar-amt">Rp 1jt</div>
+        </div>
+      </div>
+    </div>
+    <div class="sum-box">
+      <div class="sb-title">Total Alokasi</div>
+      <div class="sb-row"><span class="sb-k">Fase CTWA</span><span class="sb-v">~Rp 2.370.000</span></div>
+      <div class="sb-row"><span class="sb-k">Fase Awareness</span><span class="sb-v">~Rp 530.000</span></div>
+      <div class="sb-row"><span class="sb-k">Hari normal</span><span class="sb-v">Rp 30–50rb/hari</span></div>
+      <div class="sb-row"><span class="sb-k">Hari puncak SPMB</span><span class="sb-v">Rp 150rb/hari</span></div>
+      <div class="sb-row"><span class="sb-k">Ad spend via</span><span class="sb-v">Akun Meta Bapak/Ibu</span></div>
+      <div class="sb-total">
+        <span class="sbt-k">Total Ad Spend</span>
+        <span class="sbt-v">~Rp 2,9jt</span>
+      </div>
+      <p style="font-size:11px;color:rgba(248,245,239,.3);margin-top:16px;font-style:italic">Ad spend masuk langsung ke akun Meta Bapak/Ibu — terpisah dari fee management Custompedia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN DETAIL -->
+<section id="phases" style="background:var(--bg)">
+  <div class="s-bgn">03</div>
+  <div class="s-eye t">Detail Campaign</div>
+  <h2 class="s-title">Dua Campaign,<br><span class="hl-t">Satu Tujuan</span></h2>
+  <div class="phase-pair">
+    <!-- CTWA -->
+    <div class="phase-card">
+      <div class="phase-hdr teal">
+        <span class="ph-tag ph-tag-t">Aktif: 5 Juni</span>
+        <div class="ph-title light">Click to WhatsApp</div>
+        <div class="ph-sub light">5 Juni – 13 Juli · Facebook + Instagram</div>
+      </div>
+      <div class="phase-body">
+        <div class="sl"><span class="sl-k">Objective</span><span class="sl-v t">Messages → WA PMB</span></div>
+        <div class="sl"><span class="sl-k">Target</span><span class="sl-v">Orang tua Muslim, usia 28–45, radius 15–30 km</span></div>
+        <div class="sl"><span class="sl-k">Format</span><span class="sl-v">Video testimoni orang tua, foto sekolah</span></div>
+        <div class="sl"><span class="sl-k">Budget</span><span class="sl-v g">Rp 50–150rb/hari (naik di window SPMB)</span></div>
+        <div class="sl"><span class="sl-k">CTA</span><span class="sl-v t">Kirim Pesan → WA langsung</span></div>
+        <div class="copy-blk">
+          <div class="copy-lbl">Pesan SPMB SD (6 Juni)</div>
+          <p>"Anakmu tidak lolos SPMB SD Negeri? SD Islam Al-Madinah masih buka pendaftaran. Hubungi kami sekarang."</p>
+        </div>
+        <div class="copy-blk" style="margin-top:10px">
+          <div class="copy-lbl">Pesan SPMB SMA (21 Juni)</div>
+          <p>"Masih mencari SD Islam terbaik di Ungaran? SD Al-Madinah — jalur resmi menuju Pesantren Al-Inaaroh. Daftar sebelum kuota penuh."</p>
+        </div>
+      </div>
+    </div>
+    <!-- AWARENESS -->
+    <div class="phase-card" style="border-left:1px solid var(--border)">
+      <div class="phase-hdr gold" style="background:var(--bg2)">
+        <span class="ph-tag ph-tag-g">Aktif: 8 Juni</span>
+        <div class="ph-title dark">Awareness</div>
+        <div class="ph-sub dark">8 Juni – 13 Juli · Facebook + Instagram</div>
+      </div>
+      <div class="phase-body">
+        <div class="sl"><span class="sl-k">Objective</span><span class="sl-v t">Reach & Brand Awareness</span></div>
+        <div class="sl"><span class="sl-k">Target</span><span class="sl-v">Orang tua Muslim, usia 28–45, radius 15–30 km</span></div>
+        <div class="sl"><span class="sl-k">Format</span><span class="sl-v">Video siswa Qur'an 15 detik + foto kegiatan</span></div>
+        <div class="sl"><span class="sl-k">Budget</span><span class="sl-v g">Rp 30–50rb/hari (hemat, build awareness)</span></div>
+        <div class="sl"><span class="sl-k">Monitor</span><span class="sl-v">Mingguan — reach, CPM, CTR</span></div>
+        <div class="copy-blk gold">
+          <div class="copy-lbl gold">Pesan Utama</div>
+          <p>"SD Islam Al-Madinah — gerbang pertama jalur Yayasan Abah Luthfi Center. Dalam 1 tahun, anak Anda bisa membaca Al-Qur'an."</p>
+        </div>
+        <div class="copy-blk gold" style="margin-top:10px">
+          <div class="copy-lbl gold">Pesan Alternatif</div>
+          <p>"Bukan sekadar SD. Al-Madinah adalah awal perjalanan menuju Pesantren Al-Inaaroh bersama Abah Luthfi."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGETING -->
+<section id="targeting" style="background:var(--bg2)">
+  <div class="s-bgn">04</div>
+  <div class="s-eye t">Targeting</div>
+  <h2 class="s-title">Iklan kepada Orang<br><span class="hl-t">yang Paling Relevan</span></h2>
+  <div class="g3">
+    <div class="card">
+      <div class="card-lbl cl-t">Audience Utama</div>
+      <h3>Profil Target</h3>
+      <ul>
+        <li>Orang tua Muslim, usia 28–45 tahun</li>
+        <li>Interest: pendidikan Islam, pesantren, parenting</li>
+        <li>Radius 15–30 km dari Ungaran Timur</li>
+        <li>Mobile-first (mayoritas pengguna FB/IG)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-lbl cl-g">Area Jangkauan</div>
+      <h3>Geo Targeting</h3>
+      <ul>
+        <li><strong>Prioritas:</strong> Ungaran Timur & Barat</li>
+        <li><strong>Diperluas:</strong> Bergas, Bawen, Pringapus</li>
+        <li><strong>CTWA only:</strong> Banyumanik, Tembalang</li>
+        <li>Disesuaikan dari hasil assessment lapangan</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-lbl cl-t">Retargeting</div>
+      <h3>Follow-up Otomatis</h3>
+      <ul>
+        <li>Yang sudah lihat iklan tapi belum WA → follow-up dengan copy lebih langsung</li>
+        <li>Lookalike dari audience yang paling engage</li>
+        <li>Orang tua anak usia 5–6 tahun</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="background:var(--bg)">
+  <div class="s-bgn">05</div>
+  <div class="s-eye g">Timeline</div>
+  <h2 class="s-title">Jadwal Campaign<br><span class="hl-g">Juni – Juli 2026</span></h2>
+  <table class="tl-table">
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Status</th>
+        <th class="g">Campaign Aktif</th>
+        <th class="g">Budget</th>
+        <th>Catatan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="date">2–5 Jun</td><td><span class="badge badge-t">Persiapan</span></td><td>Setup selesai, creative siap</td><td>—</td><td>H-1 sebelum pengumuman SPMB SD</td></tr>
+      <tr class="crit"><td class="date g">5 Jun</td><td><span class="badge badge-g">CTWA Live</span></td><td>Campaign CTWA mulai aktif</td><td>Rp 50rb</td><td>Launch H-1 pengumuman SPMB SD</td></tr>
+      <tr class="crit"><td class="date g">6–7 Jun 🔴</td><td><span class="badge badge-n">Puncak SPMB SD</span></td><td>CTWA intensif, siaga penuh</td><td>Rp 150rb</td><td>Pengumuman SPMB SD — momen terpenting</td></tr>
+      <tr><td class="date">8 Jun</td><td><span class="badge badge-t">Awareness Live</span></td><td>Awareness + CTWA paralel</td><td>Rp 50rb</td><td>Visual baru dari kunjungan sekolah</td></tr>
+      <tr><td class="date">13–14 Jun</td><td><span class="badge badge-t">Rotasi</span></td><td>Creative CTWA diperbarui</td><td>Tetap</td><td>Hindari kejenuhan visual</td></tr>
+      <tr class="crit"><td class="date g">21 Jun 🔴</td><td><span class="badge badge-n">Puncak SPMB SMA</span></td><td>CTWA intensif, gelombang 2</td><td>Rp 150rb</td><td>Pengumuman SPMB SMA — gelombang 2</td></tr>
+      <tr><td class="date">22–30 Jun</td><td><span class="badge badge-g">Intensif</span></td><td>CTWA intensif pasca SPMB SMA</td><td>Rp 80rb</td><td>Window emas gelombang 2</td></tr>
+      <tr class="crit"><td class="date g">1–10 Jul 🚀</td><td><span class="badge badge-g">Final Sprint</span></td><td>CTWA last call urgency</td><td>Rp 100rb</td><td>"Pendaftaran ditutup 13 Juli"</td></tr>
+      <tr><td class="date">13 Jul</td><td><span class="badge badge-t">Selesai</span></td><td>Semua campaign selesai</td><td>—</td><td>Laporan performa dikirim</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- KPI -->
+<section id="kpi" style="background:var(--bg2)">
+  <div class="s-bgn">06</div>
+  <div class="s-eye t">Target</div>
+  <h2 class="s-title">Yang Kami Kejar<br><span class="hl-t">Bersama</span></h2>
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="kpi-num t">2rb+</div><div class="kpi-lbl">Orang tua unik yang melihat iklan Al-Madinah</div></div>
+    <div class="kpi-card"><div class="kpi-num g">30–50</div><div class="kpi-lbl">Inquiry masuk via WhatsApp per bulan</div></div>
+    <div class="kpi-card"><div class="kpi-num t">15–20</div><div class="kpi-lbl">Siswa baru terdaftar sebelum 13 Juli</div></div>
+  </div>
+  <div class="g2" style="margin-top:20px">
+    <div class="card">
+      <div class="card-lbl cl-t">Laporan Mingguan (tiap Senin)</div>
+      <ul>
+        <li>Jumlah orang yang melihat dan klik iklan</li>
+        <li>Jumlah inquiry WhatsApp yang masuk dari iklan</li>
+        <li>Performa creative — mana yang paling efektif</li>
+        <li>Budget yang sudah terpakai</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-lbl cl-g">Laporan Bulanan (awal Juli)</div>
+      <ul>
+        <li>Total reach dan engagement seluruh campaign</li>
+        <li>Biaya per inquiry (efisiensi iklan)</li>
+        <li>Konversi dari inquiry ke pendaftar</li>
+        <li>Rekomendasi optimasi bulan berikutnya</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="cl-inner">
+    <div class="c-tag" style="margin-bottom:20px;animation:none">Custompedia × SD Islam Al-Madinah</div>
+    <div class="cl-title">Iklan Tepat.<br><em>Waktu Tepat.</em></div>
+    <p class="cl-sub">Campaign dirancang untuk aktif tepat sebelum momen paling kritis. Setiap rupiah bekerja di hari yang paling berdampak.</p>
+    <div class="cl-pills">
+      <span class="cl-pill cp-t">CTWA: 5 Juni</span>
+      <span class="cl-pill cp-g">Awareness: 8 Juni</span>
+      <span class="cl-pill cp-t">Puncak: 6 Jun + 21 Jun</span>
+      <span class="cl-pill cp-g">Deadline: 13 Juli</span>
+    </div>
+    <div class="cl-foot">Konfidensial · Custompedia · Disiapkan untuk SD Islam Al-Madinah · Mei 2026</div>
+  </div>
+</section>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(s/t*100)+'%';
+});
+</script>
+</body>
+</html>

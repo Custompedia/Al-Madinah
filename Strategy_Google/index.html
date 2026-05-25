@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Business Profile — SD Islam Al-Madinah</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF7;--bg2:#F3F3EE;--bg3:#ECEEE6;
+  --forest:#1E4A2A;--forest2:#2A6338;--forest-dim:rgba(30,74,42,.07);--forest-b:rgba(30,74,42,.18);
+  --sage:#5A8A5E;--sage-dim:rgba(90,138,94,.08);
+  --gold:#9A6B1A;--gold-l:#C48820;--gold-dim:rgba(154,107,26,.08);--gold-b:rgba(154,107,26,.2);
+  --text:#141810;--muted:rgba(20,24,16,.45);--border:rgba(20,24,16,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--forest2),var(--gold-l));z-index:300;width:0;transition:width .08s}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;padding:16px 56px;
+  background:rgba(250,250,247,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-brand{font-family:'Libre Baskerville',serif;font-size:15px;font-weight:700;color:var(--forest);letter-spacing:.3px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;font-weight:500}
+.nav-links a:hover{color:var(--forest)}
+
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 80px 80px;position:relative;overflow:hidden}
+
+/* COVER — editorial split layout */
+#cover{background:var(--forest);padding:0;flex-direction:row;align-items:stretch}
+.cover-left{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:100px 64px 80px;background:var(--forest);position:relative;z-index:2}
+.cover-right{width:40%;background:linear-gradient(160deg,var(--forest2) 0%,rgba(30,74,42,.4) 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cr-pattern{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(250,250,247,.06) 1.5px,transparent 1.5px);background-size:28px 28px}
+.cr-stat{text-align:center;position:relative;z-index:2}
+.cr-num{font-family:'Libre Baskerville',serif;font-size:88px;font-weight:700;color:rgba(250,250,247,.15);line-height:1}
+.cr-label{font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(250,250,247,.3);margin-top:8px}
+.c-tag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(90,138,94,.9);border:1px solid rgba(90,138,94,.3);padding:6px 16px;margin-bottom:32px;animation:fU .7s ease both}
+.c-title{font-family:'Libre Baskerville',serif;font-size:clamp(44px,5.5vw,76px);font-weight:700;line-height:.95;color:rgba(250,250,247,.95);animation:fU .7s ease .12s both}
+.c-title em{font-style:italic;color:rgba(90,138,94,.9)}
+.c-desc{font-size:15px;color:rgba(250,250,247,.45);line-height:1.8;max-width:440px;margin-top:24px;animation:fU .7s ease .24s both}
+.c-divline{width:40px;height:1px;background:rgba(90,138,94,.5);margin:32px 0;animation:fU .7s ease .36s both}
+.c-pills{display:flex;gap:10px;flex-wrap:wrap;animation:fU .7s ease .48s both}
+.c-pill{font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border:1px solid}
+.cp-sage{color:rgba(90,138,94,.9);border-color:rgba(90,138,94,.25)}
+.cp-gold{color:rgba(196,136,32,.8);border-color:rgba(196,136,32,.2)}
+.c-foot{font-family:'Roboto Mono',monospace;font-size:9px;color:rgba(250,250,247,.15);letter-spacing:3px;text-transform:uppercase;margin-top:40px;animation:fU .7s ease .6s both}
+
+/* SECTION LABELS */
+.s-eye{font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px}
+.s-eye.f{color:var(--forest2)}
+.s-eye.g{color:var(--gold)}
+.s-title{font-family:'Libre Baskerville',serif;font-size:clamp(34px,4.5vw,54px);font-weight:700;line-height:1.05;margin-bottom:36px;color:var(--forest)}
+.hl-f{color:var(--forest2)}
+.hl-g{color:var(--gold)}
+.s-bgn{position:absolute;top:100px;right:60px;font-family:'Libre Baskerville',serif;font-size:160px;font-weight:700;color:rgba(20,24,16,.04);line-height:1;pointer-events:none}
+
+/* CARDS */
+.card{background:var(--bg);border:1px solid var(--border);padding:28px 26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--forest-b);transform:translateY(-3px)}
+.card-lbl{font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.cl-f{color:var(--forest2)}
+.cl-g{color:var(--gold)}
+.card h3{font-family:'Libre Baskerville',serif;font-size:20px;font-weight:700;color:var(--forest);margin-bottom:12px}
+.card p,.card li{font-size:13px;color:var(--muted);line-height:1.8}
+.card ul{padding-left:16px}
+.card li{margin-bottom:3px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.g2-1{display:grid;grid-template-columns:1.5fr 1fr;gap:32px}
+.g1-2{display:grid;grid-template-columns:1fr 1.5fr;gap:32px}
+
+/* COMPETITOR CARDS */
+.comp-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);overflow:hidden;margin-bottom:24px}
+.comp-cell{padding:24px 20px;border-right:1px solid var(--border)}
+.comp-cell:last-child{border-right:none}
+.comp-cell.us{background:var(--forest)}
+.cc-name{font-family:'Libre Baskerville',serif;font-size:16px;font-weight:700;color:var(--forest);margin-bottom:4px}
+.cc-name.us{color:rgba(250,250,247,.95)}
+.cc-sub{font-size:11px;color:var(--muted);margin-bottom:16px}
+.cc-sub.us{color:rgba(250,250,247,.4)}
+.cc-rating{font-family:'Roboto Mono',monospace;font-size:28px;font-weight:500;line-height:1}
+.cc-rating.zero{color:rgba(20,24,16,.2)}
+.cc-rating.target{color:rgba(90,138,94,.8)}
+.cc-reviews{font-size:11px;color:var(--muted);margin-top:4px}
+.cc-reviews.us{color:rgba(250,250,247,.4)}
+.cc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.badge{display:inline-block;font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid}
+.badge-f{color:var(--forest2);border-color:var(--forest-b);background:var(--forest-dim)}
+.badge-g{color:var(--gold);border-color:var(--gold-b);background:var(--gold-dim)}
+.badge-r{color:rgba(160,40,40,.7);border-color:rgba(160,40,40,.2);background:rgba(160,40,40,.05)}
+.badge-gray{color:var(--muted);border-color:var(--border);background:var(--bg2)}
+
+/* DARK CONCLUSION BOX */
+.dark-box{background:var(--forest);color:rgba(250,250,247,.9);padding:32px 36px;display:flex;gap:24px;align-items:center}
+.db-icon{font-size:40px;flex-shrink:0}
+.db-body h3{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;margin-bottom:10px;color:rgba(250,250,247,.95)}
+.db-body p{font-size:13px;color:rgba(250,250,247,.55);line-height:1.7}
+.db-body strong{color:rgba(90,138,94,.9)}
+
+/* SETUP STEPS */
+.setup-steps{display:flex;flex-direction:column;gap:14px}
+.sstep{display:flex;gap:20px;align-items:flex-start;padding:20px 22px;background:var(--bg2);border:1px solid var(--border);transition:border-color .2s}
+.sstep:hover{border-color:var(--forest-b)}
+.sstep-n{font-family:'Libre Baskerville',serif;font-size:34px;font-weight:700;color:var(--forest);opacity:.25;flex-shrink:0;line-height:1}
+.sstep-body h4{font-size:14px;font-weight:600;color:var(--forest);margin-bottom:5px}
+.sstep-body p{font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* KEYWORD TAGS */
+.kw-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kw{font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border:1px solid var(--forest-b);color:var(--forest2);background:var(--forest-dim)}
+
+/* REVIEW SCHEDULE */
+.rev-list{display:flex;flex-direction:column;gap:0}
+.rev-item{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border)}
+.rev-item:last-child{border-bottom:none}
+.rev-date{font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--forest2);flex-shrink:0;width:80px;padding-top:2px}
+.rev-date.g{color:var(--gold)}
+.rev-body h4{font-size:14px;font-weight:600;color:var(--forest);margin-bottom:4px}
+.rev-body p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.rev-count{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--forest2);margin-top:6px;font-weight:500}
+.rev-count.g{color:var(--gold)}
+
+/* METRICS */
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.metric-card{background:var(--bg);padding:32px 28px;text-align:center}
+.metric-card.dark{background:var(--forest)}
+.mc-num{font-family:'Libre Baskerville',serif;font-size:56px;font-weight:700;line-height:1;color:var(--forest)}
+.mc-num.f{color:var(--forest2)}
+.mc-num.g{color:var(--gold)}
+.mc-num.w{color:rgba(250,250,247,.9)}
+.mc-lbl{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.mc-lbl.w{color:rgba(250,250,247,.45)}
+
+/* SPEC LINE */
+.sl{display:flex;justify-content:space-between;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);gap:12px}
+.sl:last-child{border-bottom:none}
+.sl-k{font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);flex-shrink:0;min-width:90px;padding-top:1px}
+.sl-v{font-size:13px;color:var(--text);text-align:right;line-height:1.5}
+.sl-v.f{color:var(--forest2);font-family:'Roboto Mono',monospace}
+.sl-v.g{color:var(--gold);font-family:'Roboto Mono',monospace}
+.sl-v.win{color:var(--forest2);font-weight:600}
+
+/* TIMELINE */
+.tl-table{width:100%;border-collapse:collapse}
+.tl-table th{font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:10px 14px;border-bottom:2px solid var(--border);text-align:left;color:var(--forest2)}
+.tl-table th.g{color:var(--gold)}
+.tl-table td{padding:13px 14px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted);vertical-align:top}
+.tl-table td.date{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--text);font-weight:500;white-space:nowrap}
+.tl-table td.date.g{color:var(--gold)}
+.tl-table tr.crit{background:rgba(154,107,26,.04)}
+.tl-table tr:hover td{background:rgba(30,74,42,.03)}
+
+/* CLOSING */
+#closing{background:var(--forest);color:rgba(250,250,247,.9);align-items:flex-start;justify-content:flex-end;padding-bottom:100px}
+.closing-inner{position:relative;z-index:2;max-width:680px}
+.cl-title{font-family:'Libre Baskerville',serif;font-size:clamp(46px,6vw,80px);font-weight:700;line-height:.93;margin:24px 0;color:rgba(250,250,247,.95)}
+.cl-title em{font-style:italic;color:rgba(90,138,94,.9)}
+.cl-sub{font-size:14px;color:rgba(250,250,247,.45);line-height:1.9;max-width:460px;margin-bottom:36px}
+.cl-dates{display:flex;flex-wrap:wrap;gap:10px}
+.cld{font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border:1px solid}
+.cld-f{color:rgba(90,138,94,.8);border-color:rgba(90,138,94,.2)}
+.cld-g{color:rgba(196,136,32,.7);border-color:rgba(196,136,32,.15)}
+.cl-foot{font-family:'Roboto Mono',monospace;font-size:9px;color:rgba(250,250,247,.12);letter-spacing:3px;text-transform:uppercase;margin-top:52px}
+
+@keyframes fU{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){#cover{flex-direction:column}.cover-right{display:none}section{padding:80px 24px 60px}nav{padding:14px 24px}.nav-links{display:none}.g2,.g3,.g2-1,.g1-2,.comp-row,.metric-grid{grid-template-columns:1fr}.s-bgn{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav>
+  <div class="nav-brand">SD Islam Al-Madinah × Custompedia</div>
+  <div class="nav-links">
+    <a href="#opportunity">Peluang</a>
+    <a href="#competitor">Kompetitor</a>
+    <a href="#setup">Optimasi</a>
+    <a href="#review">Review</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#kpi">Target</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-left">
+    <div class="c-tag">Scope Google Business Profile · Custompedia 2026</div>
+    <h1 class="c-title">Google<br><em>Maps</em><br>Strategy</h1>
+    <p class="c-desc">Mengoptimalkan kehadiran SD Islam Al-Madinah di Google Maps — sehingga muncul pertama saat orang tua mencari sekolah Islam terbaik di Ungaran.</p>
+    <div class="c-divline"></div>
+    <div class="c-pills">
+      <span class="c-pill cp-sage">Optimasi Profil GBP</span>
+      <span class="c-pill cp-gold">Review Campaign</span>
+      <span class="c-pill cp-sage">SEO Lokal</span>
+      <span class="c-pill cp-gold">Dominasi Maps</span>
+    </div>
+    <div class="c-foot">Disiapkan khusus untuk SD Islam Al-Madinah · Juni – Juli 2026</div>
+  </div>
+  <div class="cover-right">
+    <div class="cr-pattern"></div>
+    <div class="cr-stat">
+      <div class="cr-num">#1</div>
+      <div class="cr-label">Target Posisi Maps<br>SD Islam Ungaran Timur</div>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY -->
+<section id="opportunity" style="background:var(--bg)">
+  <div class="s-bgn">01</div>
+  <div class="s-eye f">Peluang</div>
+  <h2 class="s-title">Google Maps —<br><span class="hl-f">Pintu Pertama Orang Tua Mencari</span></h2>
+  <div class="g1-2">
+    <div>
+      <p style="font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px">Ketika orang tua mencari sekolah untuk anaknya, langkah pertama yang mereka lakukan adalah membuka Google Maps dan mengetik "SD Islam Ungaran". Profil yang muncul pertama — dengan foto terbaik dan ulasan terbanyak — itulah yang paling banyak dihubungi.</p>
+      <p style="font-size:15px;color:var(--muted);line-height:1.9">Google Business Profile yang dioptimasi dengan baik adalah iklan yang bekerja 24 jam — tanpa biaya tambahan per klik.</p>
+    </div>
+    <div class="g2">
+      <div class="card" style="border-top:3px solid var(--forest2)">
+        <div class="card-lbl cl-f">Visibilitas</div>
+        <h3>Muncul Saat Dicari</h3>
+        <p>Dengan keyword yang tepat di deskripsi, Al-Madinah muncul saat orang tua search "SD Islam Ungaran" atau "SD berbasis pesantren Semarang".</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold)">
+        <div class="card-lbl cl-g">Kepercayaan</div>
+        <h3>Review = Bukti Nyata</h3>
+        <p>Orang tua mempercayai ulasan dari wali murid lain lebih dari iklan. Review yang jujur dan banyak adalah aset paling berharga di Google Maps.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--forest2)">
+        <div class="card-lbl cl-f">Aksi Langsung</div>
+        <h3>Klik → WhatsApp</h3>
+        <p>Dari profil GBP, orang tua bisa langsung klik untuk menghubungi via WhatsApp — tanpa perlu cari nomor sendiri.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold)">
+        <div class="card-lbl cl-g">Persaingan</div>
+        <h3>Kompetitor Belum Bergerak</h3>
+        <p>Kompetitor langsung di Ungaran Timur semuanya masih memiliki 0 ulasan. Ini peluang yang sangat langka.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITOR -->
+<section id="competitor" style="background:var(--bg2)">
+  <div class="s-bgn">02</div>
+  <div class="s-eye g">Kondisi Kompetitor</div>
+  <h2 class="s-title">Peta Google Maps —<br><span class="hl-g">Posisi Saat Ini</span></h2>
+  <div class="comp-row">
+    <div class="comp-cell">
+      <div class="cc-name">SD AR-Rahiim</div>
+      <div class="cc-sub">Ungaran Timur · Kalongan</div>
+      <div class="cc-rating zero">—</div>
+      <div class="cc-reviews">Belum ada ulasan</div>
+      <div class="cc-tags"><span class="badge badge-r">0 Review</span></div>
+    </div>
+    <div class="comp-cell">
+      <div class="cc-name">SD Isriati Moenadi</div>
+      <div class="cc-sub">Ungaran Timur · Sidomulyo</div>
+      <div class="cc-rating zero">—</div>
+      <div class="cc-reviews">Belum ada ulasan</div>
+      <div class="cc-tags"><span class="badge badge-r">0 Review</span></div>
+    </div>
+    <div class="comp-cell">
+      <div class="cc-name">SD Islam Istiqomah</div>
+      <div class="cc-sub">Ungaran Barat · Jl. Diponegoro</div>
+      <div class="cc-rating zero">—</div>
+      <div class="cc-reviews">Belum ada ulasan</div>
+      <div class="cc-tags"><span class="badge badge-r">0 Review</span></div>
+    </div>
+    <div class="comp-cell us">
+      <div class="cc-name us">SD Islam Al-Madinah</div>
+      <div class="cc-sub us">Ungaran Timur · Target Kita</div>
+      <div class="cc-rating target">4.7+</div>
+      <div class="cc-reviews us">Target: 25–30 ulasan (Juli)</div>
+      <div class="cc-tags">
+        <span class="c-pill cp-sage" style="font-size:9px;padding:3px 10px">Target #1</span>
+      </div>
+    </div>
+  </div>
+  <div class="dark-box">
+    <div class="db-icon">💡</div>
+    <div class="db-body">
+      <h3>Peluang yang Jarang Terjadi</h3>
+      <p>Ketiga kompetitor langsung di Ungaran Timur memiliki 0 ulasan di Google Maps. Artinya, <strong>dengan 20–25 ulasan berkualitas, SD Al-Madinah menjadi satu-satunya SD Islam dengan Google Maps terkuat di seluruh area.</strong> Dalam dunia digital yang kompetitif, kesempatan seperti ini sangat langka dan harus dimanfaatkan segera.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP & OPTIMASI -->
+<section id="setup" style="background:var(--bg)">
+  <div class="s-bgn">03</div>
+  <div class="s-eye f">Optimasi Profil</div>
+  <h2 class="s-title">Langkah Membangun<br><span class="hl-f">Profil yang Kuat</span></h2>
+  <div class="g2-1">
+    <div class="setup-steps">
+      <div class="sstep">
+        <div class="sstep-n">1</div>
+        <div class="sstep-body">
+          <h4>Nama & Informasi Dasar</h4>
+          <p>Nama profil dioptimalkan untuk pencarian: "SD Islam Al-Madinah Ungaran Timur — Yayasan Abah Luthfi Center". Kategori: Elementary School + Islamic School. Jam operasional, nomor WhatsApp PMB, dan link pendaftaran dilengkapi.</p>
+        </div>
+      </div>
+      <div class="sstep">
+        <div class="sstep-n">2</div>
+        <div class="sstep-body">
+          <h4>Deskripsi dengan Kata Kunci Pencarian</h4>
+          <p>Deskripsi ditulis agar muncul saat orang tua mengetik berbagai variasi pencarian di Google Maps. Tidak hanya "SD Al-Madinah" — tapi juga kata kunci yang lebih luas seperti "SD Islam terbaik Semarang" atau "sekolah Qur'an Ungaran".</p>
+          <div class="kw-cloud">
+            <div class="kw">SD Islam Ungaran</div>
+            <div class="kw">SD Quran Ungaran Timur</div>
+            <div class="kw">Yayasan Abah Luthfi</div>
+            <div class="kw">SD berbasis pesantren</div>
+            <div class="kw">Jalur Al-Inaaroh</div>
+            <div class="kw">SD Islam Semarang</div>
+          </div>
+        </div>
+      </div>
+      <div class="sstep">
+        <div class="sstep-n">3</div>
+        <div class="sstep-body">
+          <h4>Foto Berkualitas — Minimal 15 Foto</h4>
+          <p>Foto adalah kesan pertama yang dilihat orang tua sebelum menghubungi. Kami akan mengambil foto eksterior sekolah, siswa mengaji Qur'an, suasana kelas aktif, guru mengajar, dan kegiatan sholat berjamaah — dari dua kunjungan produksi.</p>
+        </div>
+      </div>
+      <div class="sstep">
+        <div class="sstep-n">4</div>
+        <div class="sstep-body">
+          <h4>Update Rutin — Profil Aktif</h4>
+          <p>Google memberi peringkat lebih tinggi kepada profil yang aktif. Kami akan memposting update kegiatan sekolah 2 kali seminggu, memperbarui foto setiap minggu, dan menjawab semua pertanyaan serta ulasan dalam 24 jam.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="background:var(--bg2)">
+        <div class="card-lbl cl-f">5 Pertanyaan Wajib di Q&A</div>
+        <ul>
+          <li>Bagaimana cara mendaftar ke SD Islam Al-Madinah?</li>
+          <li>Apakah ada program Qur'an khusus?</li>
+          <li>SD Al-Madinah berada di bawah yayasan apa?</li>
+          <li>Berapa biaya masuk?</li>
+          <li>Di mana lokasi tepatnya?</li>
+        </ul>
+      </div>
+      <div class="card" style="background:var(--bg2)">
+        <div class="card-lbl cl-g">Target Foto</div>
+        <div class="sl"><span class="sl-k">Sebelum Juni</span><span class="sl-v">5+ foto eksterior + logo</span></div>
+        <div class="sl"><span class="sl-k">8–9 Juni</span><span class="sl-v">10+ foto kunjungan #1</span></div>
+        <div class="sl"><span class="sl-k">22–25 Juni</span><span class="sl-v">5+ foto kunjungan #2</span></div>
+        <div class="sl"><span class="sl-k">Total target</span><span class="sl-v f">20+ foto berkualitas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW CAMPAIGN -->
+<section id="review" style="background:var(--bg2)">
+  <div class="s-bgn">04</div>
+  <div class="s-eye g">Review Campaign</div>
+  <h2 class="s-title">Ulasan Bertahap —<br><span class="hl-g">Natural dan Terpercaya</span></h2>
+  <div class="g2-1">
+    <div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px">Ulasan dikumpulkan secara terencana dari wali murid yang memang merasakan kualitas sekolah. Tidak sekaligus — tapi dijadwalkan per batch agar profil terlihat aktif dan terus berkembang sepanjang Juni–Juli.</p>
+      <div class="rev-list">
+        <div class="rev-item">
+          <div class="rev-date">8 Jun</div>
+          <div class="rev-body">
+            <h4>Batch 1 — Wali Murid Paling Loyal</h4>
+            <p>3–4 ulasan dari orang tua yang paling mengenal kualitas sekolah dan sudah mendampingi anak cukup lama.</p>
+            <span class="rev-count">Kumulatif: 4 ulasan</span>
+          </div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-date">13 Jun</div>
+          <div class="rev-body">
+            <h4>Batch 2 — Komunitas Yayasan</h4>
+            <p>3–4 ulasan dari keluarga besar yayasan dan jaringan komunitas yang sudah mengenal program Al-Madinah.</p>
+            <span class="rev-count">Kumulatif: 8 ulasan</span>
+          </div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-date rev-date g">20 Jun</div>
+          <div class="rev-body">
+            <h4>Batch 3 — Sebelum SPMB SMA</h4>
+            <p>4–5 ulasan sehingga profil terlihat aktif dan terpercaya tepat sebelum pengumuman SPMB SMA 21 Juni.</p>
+            <span class="rev-count g">Kumulatif: 13 ulasan</span>
+          </div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-date rev-date g">1 Jul</div>
+          <div class="rev-body">
+            <h4>Batch 4 — Calon Siswa Baru</h4>
+            <p>5–7 ulasan dari orang tua yang sudah mendaftar — ulasan paling autentik dan paling berpengaruh bagi calon orang tua lainnya.</p>
+            <span class="rev-count g">Kumulatif: 20 ulasan</span>
+          </div>
+        </div>
+        <div class="rev-item">
+          <div class="rev-date rev-date g">13 Jul</div>
+          <div class="rev-body">
+            <h4>Batch 5 — Siswa Baru Masuk</h4>
+            <p>5–8 ulasan dari orang tua siswa baru yang merasakan hari pertama — testimoni paling segar dan paling kredibel.</p>
+            <span class="rev-count g">Target akhir: 25–30 ulasan · Rating 4.7+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="background:var(--bg)">
+        <div class="card-lbl cl-f">Posisi vs Kompetitor</div>
+        <div class="sl"><span class="sl-k">SD AR-Rahiim</span><span class="sl-v win">✓ Unggul (0 ulasan)</span></div>
+        <div class="sl"><span class="sl-k">SD Isriati</span><span class="sl-v win">✓ Unggul (0 ulasan)</span></div>
+        <div class="sl"><span class="sl-k">SD Istiqomah</span><span class="sl-v win">✓ Unggul (0 ulasan)</span></div>
+        <div class="sl"><span class="sl-k">Yay. Assalamah</span><span class="sl-v g">→ Kejar (198 ulasan)</span></div>
+        <div class="sl"><span class="sl-k">Target akhir Jul</span><span class="sl-v f">25–30 ulasan · 4.7+</span></div>
+      </div>
+      <div class="card" style="background:var(--bg)">
+        <div class="card-lbl cl-g">Cara Meminta Ulasan</div>
+        <p style="font-family:'Libre Baskerville',serif;font-style:italic;font-size:15px;color:var(--text);line-height:1.7">"Halo Bapak/Ibu [nama], apakah berkenan membantu kami dengan memberikan ulasan jujur di Google Maps? Hanya 1 menit dan sangat berarti bagi sekolah kami 🙏"</p>
+      </div>
+      <div class="card" style="background:var(--bg)">
+        <div class="card-lbl cl-f">Standar Ulasan Berkualitas</div>
+        <ul>
+          <li>Cerita pengalaman nyata — bukan sekadar bintang</li>
+          <li>Menyebut program spesifik (Qur'an, kegiatan)</li>
+          <li>Disebarkan bertahap — tidak sekaligus</li>
+          <li>Setiap ulasan berbeda kontennya</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="background:var(--bg)">
+  <div class="s-bgn">05</div>
+  <div class="s-eye f">Timeline</div>
+  <h2 class="s-title">Jadwal Optimasi<br><span class="hl-f">Juni – Juli 2026</span></h2>
+  <table class="tl-table">
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Status</th>
+        <th class="g">Aktivitas GBP</th>
+        <th class="g">Review Target</th>
+        <th>Output</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="crit"><td class="date g">25 Mei</td><td><span class="badge badge-r">Segera</span></td><td>Proses klaim GBP dimulai</td><td>—</td><td>Proses verifikasi aktif</td></tr>
+      <tr class="crit"><td class="date g">2–4 Jun</td><td><span class="badge badge-f">Setup</span></td><td>Profil lengkap: nama, deskripsi keyword, jam, foto awal, Q&A</td><td>—</td><td>GBP optimal dan live</td></tr>
+      <tr><td class="date">5–7 Jun</td><td><span class="badge badge-f">Aktif</span></td><td>Profil aktif saat window SPMB SD. Q&A dijawab cepat.</td><td>—</td><td>GBP terlihat prima</td></tr>
+      <tr class="crit"><td class="date g">8 Jun</td><td><span class="badge badge-g">Review Start</span></td><td>Update foto dari kunjungan produksi #1. Post GBP perdana.</td><td>Batch 1: 3–4 ulasan</td><td>4 ulasan kumulatif</td></tr>
+      <tr><td class="date">13 Jun</td><td><span class="badge badge-f">Rutin</span></td><td>Post GBP 2x/minggu. Update foto. Balas semua ulasan.</td><td>Batch 2: 3–4 ulasan</td><td>8 ulasan kumulatif</td></tr>
+      <tr class="crit"><td class="date g">20–21 Jun</td><td><span class="badge badge-g">Pre-SPMB SMA</span></td><td>Profil diperbarui. Semua info akurat. Foto terbaru terpasang.</td><td>Batch 3: 4–5 ulasan</td><td>13 ulasan kumulatif</td></tr>
+      <tr><td class="date">22–30 Jun</td><td><span class="badge badge-g">Intensif</span></td><td>Foto dari kunjungan produksi #2. Post harian. Laporan bulanan.</td><td>—</td><td>Profil semakin kuat</td></tr>
+      <tr class="crit"><td class="date g">1–10 Jul</td><td><span class="badge badge-g">Window Emas</span></td><td>Update aktif. Prioritas semua klik ke WA direspons cepat.</td><td>Batch 4: 5–7 ulasan</td><td>20 ulasan kumulatif</td></tr>
+      <tr><td class="date">13 Jul</td><td><span class="badge badge-f">Selesai</span></td><td>Laporan GBP akhir: views, klik, rating. Screenshot untuk dokumen.</td><td>Batch 5: 5–8 ulasan</td><td>25–30 ulasan · 4.7+ rating</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- KPI & TARGET -->
+<section id="kpi" style="background:var(--bg2)">
+  <div class="s-bgn">06</div>
+  <div class="s-eye f">Target</div>
+  <h2 class="s-title">Yang Akan Kita<br><span class="hl-f">Capai Bersama</span></h2>
+  <div class="metric-grid" style="margin-bottom:24px">
+    <div class="metric-card dark">
+      <div class="mc-num w">#1</div>
+      <div class="mc-lbl w">Posisi SD Islam di Google Maps Ungaran Timur berdasarkan ulasan dan aktivitas profil</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-num f">25–30</div>
+      <div class="mc-lbl">Ulasan Google berkualitas dengan rating rata-rata 4.7+ di akhir Juli</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-num g">100+</div>
+      <div class="mc-lbl">Klik ke WhatsApp langsung dari Google Maps per bulan di Juli</div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-lbl cl-f">Laporan Bulanan (awal Juli)</div>
+      <ul>
+        <li>Berapa kali profil dilihat orang tua</li>
+        <li>Berapa klik ke WhatsApp dan website</li>
+        <li>Berapa orang meminta petunjuk arah</li>
+        <li>Perkembangan rating dan jumlah ulasan</li>
+        <li>Perbandingan dengan target yang ditetapkan</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-lbl cl-g">Keunggulan vs Kompetitor</div>
+      <div class="sl"><span class="sl-k">SD AR-Rahiim</span><span class="sl-v win">Unggul sejak hari pertama</span></div>
+      <div class="sl"><span class="sl-k">SD Isriati</span><span class="sl-v win">Unggul sejak hari pertama</span></div>
+      <div class="sl"><span class="sl-k">SD Istiqomah</span><span class="sl-v win">Unggul sejak hari pertama</span></div>
+      <div class="sl"><span class="sl-k">Target akhir</span><span class="sl-v g">SD terkuat di Maps Ungaran Timur</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="cr-pattern" style="position:absolute;inset:0;background-image:radial-gradient(circle,rgba(250,250,247,.04) 1.5px,transparent 1.5px);background-size:28px 28px"></div>
+  <div class="closing-inner">
+    <div class="c-tag" style="animation:none">Custompedia × SD Islam Al-Madinah</div>
+    <div class="cl-title">Tampil Pertama.<br><em>Dipercaya Duluan.</em></div>
+    <p class="cl-sub">Ketika orang tua mencari SD Islam di Ungaran, nama Al-Madinah yang muncul pertama — dengan ulasan terbanyak dan foto terbaik.</p>
+    <div class="cl-dates">
+      <span class="cld cld-f">Profil Optimal: 4 Juni</span>
+      <span class="cld cld-g">Review Mulai: 8 Juni</span>
+      <span class="cld cld-f">Target Rating 4.7+: Juli</span>
+      <span class="cld cld-g">Target 25–30 Ulasan: Juli</span>
+    </div>
+    <div class="cl-foot">Konfidensial · Custompedia · Disiapkan untuk SD Islam Al-Madinah · Mei 2026</div>
+  </div>
+</section>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(s/t*100)+'%';
+});
+</script>
+</body>
+</html>
