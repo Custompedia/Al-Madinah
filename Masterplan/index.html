@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Aktivasi Digital — SD Islam Al-Madinah · Custompedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1929;--cyan:#0999cd;--gold:#f8bd17;
+  --white:#FFFFFF;--off:#F0F4FF;--gray:#8A9BC0;--gray-l:#C8D4F0;
+  --surf:#0F2040;--surf2:#162B50;--bdr:rgba(255,255,255,.08);
+  --green:#06D6A0;--red:#E24B4A;--amber:#F59E0B;
+  --scope1:#0999cd;--scope2:#06D6A0;--scope3:#a78bfa;
+  --scope4:#f59e0b;--scope5:#f87171;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);font-size:14px;}
+
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 85% 5%,rgba(9,153,205,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 5% 85%,rgba(248,189,23,.07) 0%,transparent 60%);}
+
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold));z-index:10000;width:0;transition:width .25s ease;}
+
+/* NAV */
+.slide-nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(11,25,41,.92);backdrop-filter:blur(16px);border-bottom:.5px solid var(--bdr);padding:0 40px;height:60px;display:flex;align-items:center;gap:14px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo svg{width:32px;height:27px;flex-shrink:0;}
+.nav-wordmark{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;letter-spacing:-.2px;color:var(--white);}
+.nav-divider{width:1px;height:20px;background:var(--bdr);}
+.nav-doc{font-family:'Syne',sans-serif;font-size:12px;color:var(--gray);font-weight:500;}
+.nav-spacer{flex:1;}
+.slide-counter{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;color:var(--gray);letter-spacing:.06em;}
+.slide-counter span{color:var(--cyan);}
+.nav-cta{display:flex;align-items:center;gap:7px;background:var(--gold);color:#0B1929;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;padding:8px 18px;border-radius:8px;text-decoration:none;transition:opacity .18s;white-space:nowrap;margin-left:8px;}
+.nav-cta:hover{opacity:.88;}
+.nav-cta svg{width:14px;height:14px;flex-shrink:0;}
+
+/* DECK */
+.deck{position:fixed;top:60px;left:0;right:0;bottom:0;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth;}
+.deck::-webkit-scrollbar{width:0;}
+
+/* DOTS */
+.dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:600;display:flex;flex-direction:column;gap:8px;}
+.dots button{width:8px;height:8px;border-radius:50%;border:.5px solid rgba(9,153,205,.5);background:transparent;cursor:pointer;padding:0;transition:.25s;}
+.dots button.active{background:var(--cyan);border-color:var(--cyan);transform:scale(1.3);box-shadow:0 0 10px rgba(9,153,205,.6);}
+.dots button:hover{border-color:var(--cyan);}
+
+.hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:600;font-family:'Syne',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);animation:bob 2.4s ease-in-out infinite;transition:opacity .3s;}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
+
+/* SLIDES */
+.slide{min-height:calc(100vh - 60px);scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;justify-content:center;padding:48px 7vw;border-bottom:.5px solid var(--bdr);overflow:hidden;z-index:1;}
+.inner{width:100%;max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.slide-num{position:absolute;right:28px;bottom:20px;font-family:'Syne',sans-serif;font-size:10px;font-weight:600;color:rgba(255,255,255,.18);letter-spacing:.12em;}
+.accent-bar{position:absolute;left:0;top:0;bottom:0;width:3px;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+
+/* TYPOGRAPHY */
+.eyebrow{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;}
+.slide-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3.8vw,44px);font-weight:800;line-height:1.05;letter-spacing:-1px;color:var(--white);margin-bottom:12px;}
+.slide-sub{font-size:13px;color:var(--gray);line-height:1.65;max-width:660px;margin-bottom:20px;}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+
+/* CARDS */
+.card{background:var(--surf);border:.5px solid var(--bdr);border-radius:14px;padding:18px;position:relative;overflow:hidden;transition:transform .2s;}
+.card:hover{transform:translateY(-3px);}
+.card-top{position:absolute;top:0;left:0;right:0;height:2px;}
+.card-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--white);}
+.card-body{font-size:12px;color:var(--gray);line-height:1.6;}
+.card ul{list-style:none;margin-top:8px;}
+.card li{font-size:12px;color:var(--gray);padding:4px 0 4px 12px;position:relative;line-height:1.4;border-bottom:.5px solid rgba(255,255,255,.04);}
+.card li:last-child{border-bottom:none;}
+.card li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--cyan);}
+
+/* INFO BOXES */
+.info-box{padding:11px 15px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:14px;}
+.ib-blue{background:rgba(9,153,205,.12);border:.5px solid rgba(9,153,205,.25);color:#B0DEFF;}
+.ib-gold{background:rgba(248,189,23,.1);border:.5px solid rgba(248,189,23,.25);color:#FFE8A0;}
+.ib-green{background:rgba(6,214,160,.1);border:.5px solid rgba(6,214,160,.25);color:#a0ffdc;}
+.ib-red{background:rgba(226,75,74,.1);border:.5px solid rgba(226,75,74,.25);color:#ffb0af;}
+.alert{padding:12px 16px;border-radius:10px;font-size:12px;line-height:1.6;border-left:2px solid var(--gold);background:rgba(248,189,23,.06);color:var(--gray-l);margin-top:14px;}
+.alert b{color:var(--white);}
+
+/* PILL */
+.pill{padding:4px 11px;border-radius:20px;font-size:11px;border:.5px solid var(--bdr);color:var(--gray-l);background:rgba(255,255,255,.04);}
+
+/* COVER */
+.cover-glow{position:absolute;top:-20%;right:-10%;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(9,153,205,.12) 0%,transparent 70%);pointer-events:none;}
+.cover-glow2{position:absolute;bottom:-20%;left:20%;width:40vw;height:40vw;border-radius:50%;background:radial-gradient(circle,rgba(248,189,23,.07) 0%,transparent 70%);pointer-events:none;}
+.cover-title{font-family:'Syne',sans-serif;font-size:clamp(40px,7vw,72px);font-weight:800;line-height:.95;letter-spacing:-2px;background:linear-gradient(135deg,#fff 40%,#0999cd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;}
+.cover-client{font-family:'Syne',sans-serif;font-size:clamp(16px,2vw,22px);color:var(--gold);font-weight:500;margin-bottom:12px;-webkit-text-fill-color:var(--gold);}
+.cover-desc{max-width:520px;font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:24px;}
+.cover-foot{margin-top:28px;font-family:'Syne',sans-serif;font-size:10px;color:rgba(255,255,255,.25);letter-spacing:.1em;border-top:.5px solid var(--bdr);padding-top:14px;}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;padding:12px 16px;background:var(--surf);border:.5px solid var(--bdr);border-radius:10px;align-items:flex-start;transition:background .2s;}
+.tl-item:hover{background:var(--surf2);}
+.tl-item.key{background:rgba(248,189,23,.08);border-color:rgba(248,189,23,.25);}
+.tl-item.danger{background:rgba(226,75,74,.08);border-color:rgba(226,75,74,.25);}
+.tl-item.libur{background:rgba(226,75,74,.05);border-color:rgba(226,75,74,.15);opacity:.6;}
+.tl-date{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--cyan);min-width:72px;line-height:1.3;flex-shrink:0;}
+.tl-item.key .tl-date{color:var(--gold);}
+.tl-item.libur .tl-date{color:var(--red);}
+.tl-text{font-size:12px;line-height:1.55;color:var(--gray-l);}
+.tl-item.key .tl-text{color:var(--white);}
+
+/* SCOPE CARD */
+.scope-card{background:var(--surf);border:.5px solid var(--bdr);border-radius:14px;padding:18px 16px;position:relative;overflow:hidden;transition:transform .2s;}
+.scope-card:hover{transform:translateY(-3px);}
+.scope-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.sc-icon{font-size:24px;margin-bottom:10px;}
+.sc-dur{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;display:inline-block;margin-bottom:8px;}
+.sc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:8px;line-height:1.25;}
+.sc-divider{height:.5px;background:var(--bdr);margin:8px 0;}
+.sc-do{font-size:11px;color:var(--gray);line-height:1.55;margin-bottom:8px;}
+.sc-get-label{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px;}
+.sc-get{font-size:11px;line-height:1.55;}
+
+/* TEAM */
+.team-card{background:var(--surf);border:.5px solid var(--bdr);border-radius:12px;padding:16px;transition:transform .2s;}
+.team-card:hover{transform:translateY(-3px);}
+.t-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:white;margin-bottom:10px;}
+.t-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);}
+.t-role{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin:3px 0 7px;}
+.t-desc{font-size:11px;color:var(--gray);line-height:1.5;}
+
+/* CHECKLIST */
+.cl-group{background:var(--surf);border:.5px solid var(--bdr);border-radius:14px;overflow:hidden;}
+.cl-header{padding:10px 16px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.cl-body{padding:12px 16px;display:flex;flex-direction:column;gap:9px;}
+.cl-item{display:flex;align-items:flex-start;gap:9px;cursor:pointer;}
+.cl-box{width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s;background:transparent;}
+.cl-box.checked{background:var(--cyan);border-color:var(--cyan);}
+.cl-box.checked::after{content:'✓';font-size:10px;color:white;font-weight:700;}
+.cl-text{font-size:12px;color:var(--gray-l);line-height:1.45;}
+.cl-text.checked{text-decoration:line-through;color:var(--gray);opacity:.6;}
+.cl-note{font-size:10px;color:var(--gray);margin-top:1px;line-height:1.35;}
+
+/* OUTPUT TABLE */
+.otable{border:.5px solid var(--bdr);border-radius:12px;overflow:hidden;}
+.orow{display:grid;grid-template-columns:2fr 1.5fr 1fr;border-bottom:.5px solid var(--bdr);}
+.orow:last-child{border-bottom:none;}
+.orow>div{padding:10px 14px;font-size:12px;}
+.orow .c1{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--white);display:flex;align-items:center;gap:8px;}
+.orow .c1 .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:var(--cyan);}
+.orow .c2,.orow .c3{color:var(--gray);line-height:1.4;border-left:.5px solid var(--bdr);}
+.orow .c3{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;color:var(--cyan);}
+.ohead{background:var(--surf2);}
+.ohead>div{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-l);}
+
+/* IMPORTANT CARDS */
+.imp-card{background:var(--surf);border:.5px solid var(--bdr);border-radius:14px;padding:18px;position:relative;overflow:hidden;transition:transform .2s;}
+.imp-card:hover{transform:translateY(-3px);}
+.imp-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#0B1929;background:var(--gold);margin-bottom:10px;}
+.imp-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.imp-body{font-size:11.5px;color:var(--gray);line-height:1.6;}
+.imp-body b{color:var(--white);}
+.imp-tag{display:inline-block;font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:rgba(248,189,23,.12);border:.5px solid rgba(248,189,23,.25);color:var(--gold);margin-top:8px;}
+
+/* CTA SLIDE */
+.cta-inner{text-align:center;max-width:660px;margin:0 auto;}
+.cta-badge{display:inline-block;background:rgba(6,214,160,.15);border:.5px solid rgba(6,214,160,.3);color:#4eda87;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px;}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3.8vw,48px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:12px;}
+.cta-sub{font-size:13px;color:var(--gray);max-width:480px;margin:0 auto 28px;line-height:1.7;}
+.cta-contacts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.cta-contact{background:var(--surf);border:.5px solid var(--bdr);border-radius:12px;padding:14px 20px;text-align:center;min-width:180px;}
+.cta-contact .cc-role{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px;}
+.cta-contact .cc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);}
+.slide-footer{margin-top:24px;padding-top:18px;border-top:.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+.footer-brand-txt{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--white);}
+.footer-conf{font-size:10px;color:var(--gray);}
+
+/* PULSE ANIMATION for SPMB key dates */
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,75,74,.4)}50%{box-shadow:0 0 0 6px rgba(226,75,74,0)}}
+.pulse-red{animation:pulse 2s infinite;}
+@keyframes pulse-gold{0%,100%{box-shadow:0 0 0 0 rgba(248,189,23,.4)}50%{box-shadow:0 0 0 6px rgba(248,189,23,0)}}
+.pulse-gold{animation:pulse-gold 2s infinite;}
+</style>
+</head>
+<body>
+<div class="bg-deco"></div>
+<div class="progress" id="progress"></div>
+<div class="dots" id="dots"></div>
+<div class="hint" id="hint">Scroll / ↓</div>
+
+<!-- STICKY NAV -->
+<nav class="slide-nav">
+  <a class="nav-logo" href="#">
+    <svg viewBox="260 260 490 420" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#f8bd17" d="M509.74,274.01h108.97v309.03h-108.97c-85.28,0-154.51-69.23-154.51-154.51h0c0-85.28,69.23-154.51,154.51-154.51h0Z"/>
+      <path fill="#0999cd" d="M747.75,503.13v.4c0,77.93-63.18,141.11-141.11,141.11h-38.92l-75.03,60.2.76-60.2h-.08v-62.45h125v-219.69c72.44,5.96,129.38,66.64,129.38,140.63h0Z"/>
+      <path fill="#007ec8" d="M618.37,362.5v219.69h-125v-220.17h113.27c3.95,0,7.86.16,11.73.48h0Z"/>
+    </svg>
+    <span class="nav-wordmark">CUSTOMPEDIA</span>
+  </a>
+  <div class="nav-divider"></div>
+  <span class="nav-doc">Program Aktivasi Digital · SD Islam Al-Madinah</span>
+  <div class="nav-spacer"></div>
+  <span class="slide-counter"><span id="curSlide">1</span> / <span id="totSlide">11</span></span>
+  <a class="nav-cta" href="https://wa.me/6282226171071" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Hubungi Kami
+  </a>
+</nav>
+
+<div class="deck" id="deck">
+
+<!-- ═══ SLIDE 1: COVER ═══ -->
+<section class="slide" id="s1">
+  <div class="cover-glow"></div><div class="cover-glow2"></div>
+  <div class="accent-bar" style="background:linear-gradient(var(--cyan),var(--gold));"></div>
+  <div class="inner">
+    <div class="eyebrow reveal">Program Document · Konfidensial · Mei–Agustus 2026</div>
+    <div class="cover-title reveal d1">Program<br>Aktivasi<br>Digital</div>
+    <div class="cover-client reveal d2">Disusun khusus untuk — SD ISLAM AL-MADINAH</div>
+    <p class="cover-desc reveal d3">Strategi komunikasi digital terpadu untuk mendukung Penerimaan Murid Baru Tahun Ajaran 2026/2027 — mencakup social media, Google Business, Meta Ads, dan dedicated Admin PMB.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;" class="reveal d4">
+      <span class="pill">5 Scope Layanan</span>
+      <span class="pill">3 Bulan Program</span>
+      <span class="pill">Deadline: 13 Juli 2026</span>
+      <span class="pill">2 Window SPMB</span>
+    </div>
+    <div class="cover-foot reveal d5">Strategy by CUSTOMPEDIA · Konfidensial · © 2026 · Yayasan Abah Luthfi Center</div>
+  </div>
+  <div class="slide-num">01 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 2: TIM ═══ -->
+<section class="slide" id="s2">
+  <div class="accent-bar" style="background:var(--cyan);"></div>
+  <div class="inner">
+    <div class="eyebrow reveal">01 · Tim Pelaksana</div>
+    <h2 class="slide-title reveal d1">9 Orang. Satu Tujuan.</h2>
+    <p class="slide-sub reveal d2">Setiap anggota tim memiliki peran spesifik yang saling melengkapi — dari strategi hingga eksekusi lapangan.</p>
+    <div class="grid-4 reveal d3" style="gap:10px;">
+      <div class="team-card">
+        <div class="t-avatar" style="background:#1B4F8A;">R</div>
+        <div class="t-name">Radhyta</div>
+        <div class="t-role">Manager Project</div>
+        <div class="t-desc">Koordinasi utama, keputusan program, hubungan dengan yayasan</div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar" style="background:#6B21A8;">P</div>
+        <div class="t-name">Putri</div>
+        <div class="t-role">Strategist</div>
+        <div class="t-desc">Strategi komunikasi, brand positioning, riset komunitas</div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar" style="background:#065F46;">D</div>
+        <div class="t-name">Diki</div>
+        <div class="t-role">Creative Director</div>
+        <div class="t-desc">Konten visual, video, arah kreatif keseluruhan</div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar" style="background:#92400E;">A</div>
+        <div class="t-name">Aisyah</div>
+        <div class="t-role">Admin SMM & PMB</div>
+        <div class="t-desc">Pengelolaan akun sosmed dan penerimaan pertanyaan calon orang tua</div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar" style="background:#9F1239;">D</div>
+        <div class="t-name">Daffa</div>
+        <div class="t-role">Ads & GBP Specialist</div>
+        <div class="t-desc">Iklan digital dan pengelolaan Google Business</div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar" style="background:var(--cyan);">R</div>
+        <div class="t-name">Rara</div>
+        <div class="t-role">Account Executive</div>
+        <div class="t-desc">Dokumen resmi, koordinasi approval, komunikasi klien</div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar" style="background:#374151;">G</div>
+        <div class="t-name">Ghina</div>
+        <div class="t-role">Administratif</div>
+        <div class="t-desc">Dokumen, invoice, pengarsipan</div>
+      </div>
+      <div class="team-card">
+        <div class="t-avatar" style="background:#0D7377;">M</div>
+        <div class="t-name">Mauritska</div>
+        <div class="t-role">Project Officer</div>
+        <div class="t-desc">Logistik, jadwal kunjungan, monitoring progres</div>
+      </div>
+    </div>
+    <div class="alert reveal d4">Jalur komunikasi utama: <b>Rara (AE)</b> untuk kebutuhan sehari-hari · <b>Radhyta (PM)</b> untuk keputusan yang butuh respons cepat.</div>
+  </div>
+  <div class="slide-num">02 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 3: 5 SCOPE ═══ -->
+<section class="slide" id="s3">
+  <div class="accent-bar" style="background:linear-gradient(var(--cyan),var(--green));"></div>
+  <div class="inner">
+    <div class="eyebrow reveal">02 · Gambaran Program</div>
+    <h2 class="slide-title reveal d1">5 Scope, Terintegrasi Penuh</h2>
+    <p class="slide-sub reveal d2">Setiap scope bekerja saling mendukung — dari memahami kondisi lapangan hingga mengkonversi calon orang tua menjadi pendaftar.</p>
+    <div class="grid-5 reveal d3">
+      <div class="scope-card">
+        <div class="card-top" style="background:var(--scope1);"></div>
+        <div class="sc-icon">🔍</div>
+        <div class="sc-dur" style="background:rgba(9,153,205,.15);border:.5px solid rgba(9,153,205,.3);color:var(--cyan);">One-time · Mei</div>
+        <div class="sc-name">Field Assessment & Strategy</div>
+        <div class="sc-divider"></div>
+        <div class="sc-do">Riset komunitas, wawancara internal, silaturahmi tokoh NU, penyusunan strategi</div>
+        <div class="sc-get-label" style="color:var(--scope1);">Yang Diterima</div>
+        <div class="sc-get" style="color:rgba(9,153,205,.8);">Laporan FA · Brand Positioning · Action Plan · Strategy Session</div>
+      </div>
+      <div class="scope-card">
+        <div class="card-top" style="background:var(--scope2);"></div>
+        <div class="sc-icon">📱</div>
+        <div class="sc-dur" style="background:rgba(6,214,160,.1);border:.5px solid rgba(6,214,160,.25);color:var(--green);">3 Bulan · Jun–Agt</div>
+        <div class="sc-name">Social Media Activation</div>
+        <div class="sc-divider"></div>
+        <div class="sc-do">30 konten/bulan IG+FB, 2× produksi visit/bulan, kelola komentar & DM</div>
+        <div class="sc-get-label" style="color:var(--scope2);">Yang Diterima</div>
+        <div class="sc-get" style="color:rgba(6,214,160,.8);">Konten aktif · Preview approval · Laporan engagement</div>
+      </div>
+      <div class="scope-card">
+        <div class="card-top" style="background:var(--scope3);"></div>
+        <div class="sc-icon">🗺️</div>
+        <div class="sc-dur" style="background:rgba(167,139,250,.1);border:.5px solid rgba(167,139,250,.25);color:#a78bfa;">2 Bulan · Jun–Jul</div>
+        <div class="sc-name">Google Business Management</div>
+        <div class="sc-divider"></div>
+        <div class="sc-do">Optimasi profil Maps, kampanye Google Review, update foto mingguan</div>
+        <div class="sc-get-label" style="color:var(--scope3);">Yang Diterima</div>
+        <div class="sc-get" style="color:rgba(167,139,250,.8);">Profil Maps optimal · 10+ review · Laporan insight</div>
+      </div>
+      <div class="scope-card">
+        <div class="card-top" style="background:var(--scope4);"></div>
+        <div class="sc-icon">📢</div>
+        <div class="sc-dur" style="background:rgba(245,158,11,.1);border:.5px solid rgba(245,158,11,.25);color:var(--amber);">2 Bulan · Jun–Jul</div>
+        <div class="sc-name">Meta Ads Management</div>
+        <div class="sc-divider"></div>
+        <div class="sc-do">Fase 1 Awareness (8 Jun) + Fase 2 Konversi SPMB (5 Jun), weekly monitoring</div>
+        <div class="sc-get-label" style="color:var(--scope4);">Yang Diterima</div>
+        <div class="sc-get" style="color:rgba(245,158,11,.8);">Jangkauan luas · Inquiry meningkat · Laporan performa</div>
+      </div>
+      <div class="scope-card">
+        <div class="card-top" style="background:var(--scope5);"></div>
+        <div class="sc-icon">👥</div>
+        <div class="sc-dur" style="background:rgba(248,113,113,.1);border:.5px solid rgba(248,113,113,.25);color:#f87171;">2 Bulan · Jun–Jul</div>
+        <div class="sc-name">Dedicated Admin PMB</div>
+        <div class="sc-divider"></div>
+        <div class="sc-do">WA PMB 07.00–21.00, follow-up inquiry SOP, database pendaftar harian</div>
+        <div class="sc-get-label" style="color:var(--scope5);">Yang Diterima</div>
+        <div class="sc-get" style="color:rgba(248,113,113,.8);">Respons 1 jam · Laporan harian · Database lengkap</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">03 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 4: TIMELINE MEI ═══ -->
+<section class="slide" id="s4">
+  <div class="accent-bar" style="background:var(--cyan);"></div>
+  <div class="inner">
+    <div class="eyebrow reveal">03 · Timeline · Fase Persiapan</div>
+    <h2 class="slide-title reveal d1">Mei 2026 —<br>Kickoff & Persiapan</h2>
+    <div class="info-box ib-red reveal d2">
+      ⚠️ <strong>Catatan Kalender:</strong> 27 Mei (Idul Adha) + 28 Mei (Cuti Bersama) = LIBUR. Hari kerja efektif Mei hanya <strong>25 Mei</strong> dan <strong>29 Mei</strong>. Seluruh aktivasi lapangan dimulai 2 Juni.
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;" class="reveal d3">
+      <div class="tl-item key">
+        <div class="tl-date">25 Mei</div>
+        <div class="tl-text"><strong>KICKOFF</strong> — Persiapan administratif, onboarding tim, request akses semua platform digital dari sekolah</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">25–29 Mei</div>
+        <div class="tl-text">Setup teknis: GBP, Meta Ads Manager, audit akun sosmed existing, moodboard visual direction</div>
+      </div>
+      <div class="tl-item libur">
+        <div class="tl-date">27–28 Mei</div>
+        <div class="tl-text">🔴 Libur Nasional Idul Adha + Cuti Bersama</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">29 Mei</div>
+        <div class="tl-text">Finalisasi seluruh panduan, brief tim lengkap, persiapan aktivasi penuh mulai 2 Juni</div>
+      </div>
+    </div>
+    <div class="alert reveal d4"><b>Target:</b> Semua akses platform dan data dari pihak sekolah sudah diterima sebelum 2 Juni agar aktivasi bisa berjalan penuh di hari pertama.</div>
+  </div>
+  <div class="slide-num">04 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 5: TIMELINE JUNI ═══ -->
+<section class="slide" id="s5">
+  <div class="accent-bar" style="background:var(--green);"></div>
+  <div class="inner">
+    <div class="eyebrow reveal" style="color:var(--green);">04 · Timeline · Fase Aktivasi</div>
+    <h2 class="slide-title reveal d1">Juni 2026 —<br>Aktivasi Penuh & Window SPMB SD</h2>
+    <div class="info-box ib-red reveal d2">
+      🔔 <strong>SPMB SD Kab. Semarang:</strong> Pendaftaran 2–4 Jun · Pengumuman <strong>6 Juni (Sabtu)</strong> · Daftar ulang 8–11 Jun. Tim siaga penuh mulai 6 Juni. Meta Ads konversi sudah harus live 5 Juni.
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" class="reveal d3">
+      <div class="tl-item libur">
+        <div class="tl-date">1 Jun</div>
+        <div class="tl-text">🔴 Libur Nasional — Hari Lahir Pancasila</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2 Jun</div>
+        <div class="tl-text">Admin PMB aktif · GBP dioptimasi penuh · Riset komunitas & wawancara internal mulai</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">5 Jun</div>
+        <div class="tl-text">Iklan Meta Ads Konversi LIVE — siap menangkap orang tua yang tidak lolos SPMB SD</div>
+      </div>
+      <div class="tl-item danger pulse-red">
+        <div class="tl-date" style="color:var(--red);">6 Jun 🔔</div>
+        <div class="tl-text" style="color:var(--white);"><strong>PENGUMUMAN SPMB SD KAB. SEMARANG</strong> — Tim siaga, Admin PMB respons 30 menit</div>
+      </div>
+      <div class="tl-item key pulse-gold">
+        <div class="tl-date">7 Jun 🎉</div>
+        <div class="tl-text" style="color:var(--white);"><strong>KONTEN PERTAMA TAYANG</strong> di Instagram dan Facebook</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">8 Jun</div>
+        <div class="tl-text">Meta Ads Fase 1 Awareness LIVE · Kunjungan Produksi #1 ke sekolah</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">12–13 Jun</div>
+        <div class="tl-text">Strategy Alignment Session — presentasi strategi bersama pimpinan yayasan</div>
+      </div>
+      <div class="tl-item libur">
+        <div class="tl-date">16 Jun</div>
+        <div class="tl-text">🔴 Libur Nasional — Tahun Baru Islam 1 Muharam 1448 H</div>
+      </div>
+      <div class="tl-item danger">
+        <div class="tl-date" style="color:var(--red);">21 Jun 🔔</div>
+        <div class="tl-text"><strong>Pengumuman SPMB SMA Jateng</strong> — Gelombang 2 window terbuka</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">22–25 Jun</div>
+        <div class="tl-text">Kunjungan Produksi #2 — fokus testimoni orang tua & material SPMB window</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">05 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 6: TIMELINE JULI + AGUSTUS ═══ -->
+<section class="slide" id="s6">
+  <div class="accent-bar" style="background:var(--scope5);"></div>
+  <div class="inner">
+    <div class="eyebrow reveal" style="color:#f87171;">05 · Timeline · Sprint Final & Penutupan</div>
+    <h2 class="slide-title reveal d1">Juli & Agustus 2026</h2>
+    <div class="grid-2 reveal d2" style="gap:20px;align-items:start;">
+      <div>
+        <div class="info-box ib-red" style="margin-bottom:10px;">⚡ <strong>Juli — Tidak ada libur nasional.</strong> Full sprint dari 1 hingga 13 Juli.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="tl-item key">
+            <div class="tl-date">1 Jul</div>
+            <div class="tl-text">Month 1 Performance Report dikirim ke Bapak/Ibu</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">1–10 Jul</div>
+            <div class="tl-text">SPMB Window Intensif — posting harian, iklan intensif, Admin PMB siaga 30 menit</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">7–12 Jul</div>
+            <div class="tl-text">Final Enrollment Push — follow-up semua calon pendaftar, konten countdown</div>
+          </div>
+          <div class="tl-item danger pulse-red">
+            <div class="tl-date" style="color:var(--red);">13 Jul 🎓</div>
+            <div class="tl-text" style="color:var(--white);"><strong>DEADLINE — Siswa baru masuk. Tahun ajaran baru 2026/2027.</strong></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">15 Jul</div>
+            <div class="tl-text">Social Media Month 2 dimulai. GBP + Meta Ads berakhir sesuai QUO.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="info-box ib-gold" style="margin-bottom:10px;">🏁 <strong>Agustus — Stabilisasi & Penutupan.</strong> Social media berlanjut untuk dokumentasi tahun ajaran baru.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="tl-item">
+            <div class="tl-date">Agustus</div>
+            <div class="tl-text">Social Media Month 3 — dokumentasi aktivitas siswa baru, momen kelas, hari-hari pertama sekolah</div>
+          </div>
+          <div class="tl-item libur">
+            <div class="tl-date">17 Agt</div>
+            <div class="tl-text">🔴 Libur Nasional — HUT RI ke-81</div>
+          </div>
+          <div class="tl-item key">
+            <div class="tl-date">31 Agt</div>
+            <div class="tl-text"><strong>Final Performance Report</strong> — ringkasan 3 bulan program</div>
+          </div>
+          <div class="tl-item key">
+            <div class="tl-date">31 Agt</div>
+            <div class="tl-text"><strong>Handover Document</strong> — panduan mandiri untuk staf sekolah</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">06 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 7: CHECKLIST YANG DIBUTUHKAN ═══ -->
+<section class="slide" id="s7">
+  <div class="accent-bar" style="background:var(--gold);"></div>
+  <div class="inner">
+    <div class="eyebrow reveal" style="color:var(--gold);">06 · Action Items</div>
+    <h2 class="slide-title reveal d1">Yang Kami Butuhkan<br>dari Bapak/Ibu</h2>
+    <p class="slide-sub reveal d2" style="margin-bottom:14px;">Klik tiap item untuk tandai selesai saat berdiskusi.</p>
+    <div class="grid-4 reveal d3" style="gap:10px;">
+      <!-- Prioritas Pertama -->
+      <div class="cl-group">
+        <div class="cl-header" style="background:var(--red);color:white;">🔴 Prioritas Pertama</div>
+        <div class="cl-body">
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Konfirmasi DP sudah ditransfer</div><div class="cl-note">Agar administrasi kontrak selesai</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Tunjuk 1 PIC dari yayasan</div><div class="cl-note">Untuk approval konten & koordinasi</div></div></div>
+        </div>
+      </div>
+      <!-- 1-2 hari pertama -->
+      <div class="cl-group">
+        <div class="cl-header" style="background:var(--cyan);color:white;">Dalam 1–2 Hari Pertama</div>
+        <div class="cl-body">
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Akses akun Instagram sekolah</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Akses akun Facebook Page</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Info Google Business Profile</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Nomor WA PMB + HP</div><div class="cl-note">Dengan kartu & kuota internet</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Info sosmed existing</div></div></div>
+        </div>
+      </div>
+      <!-- 3-5 hari -->
+      <div class="cl-group">
+        <div class="cl-header" style="background:var(--scope3);color:white;">Dalam 3–5 Hari Pertama</div>
+        <div class="cl-body">
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Logo sekolah semua format</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Foto & video sekolah existing</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Data guru dan staf lengkap</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Kalender pendidikan sekolah</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Dokumen pendaftaran existing</div></div></div>
+        </div>
+      </div>
+      <!-- Minggu pertama -->
+      <div class="cl-group">
+        <div class="cl-header" style="background:var(--surf2);color:var(--gray-l);">Dalam Minggu Pertama</div>
+        <div class="cl-body">
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Konfirmasi WA Business siap</div><div class="cl-note">HP + nomor + kuota per 2 Juni</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Perbaikan fisik sekolah</div><div class="cl-note">Selesai sebelum 8 Juni</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Konfirmasi top-up Ad Spend</div><div class="cl-note">Langsung ke Meta/Facebook</div></div></div>
+          <div class="cl-item" onclick="toggle(this)"><div class="cl-box"></div><div><div class="cl-text">Jadwal Strategy Alignment</div><div class="cl-note">Target 12–13 Juni</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">07 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 8: HAL PENTING ═══ -->
+<section class="slide" id="s8">
+  <div class="accent-bar" style="background:var(--gold);"></div>
+  <div class="inner">
+    <div class="eyebrow reveal" style="color:var(--gold);">07 · Hal Penting</div>
+    <h2 class="slide-title reveal d1">7 Hal yang Perlu<br>Bapak/Ibu Ketahui</h2>
+    <div class="grid-3 reveal d2" style="gap:10px;">
+      <div class="imp-card">
+        <div class="imp-num">1</div>
+        <div class="imp-title">Approval Konten — 48 Jam</div>
+        <div class="imp-body">Preview dikirim via Drive + WA ke PIC. <b>Jika tidak ada respons dalam 48 jam kerja, konten dianggap disetujui</b> dan akan tayang sesuai jadwal.</div>
+        <div class="imp-tag">Wajib Diperhatikan</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-num">2</div>
+        <div class="imp-title">Biaya Iklan (Ad Spend)</div>
+        <div class="imp-body">Biaya iklan <b>dibayarkan langsung oleh pihak sekolah ke Meta/Facebook</b> — tidak melalui Custompedia. Kami mengatur strategi dan pengelolaannya.</div>
+        <div class="imp-tag">Dibayar Langsung ke Meta</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-num">3</div>
+        <div class="imp-title">Perangkat WA PMB</div>
+        <div class="imp-body"><b>HP, nomor WA, dan kuota internet</b> disiapkan oleh pihak sekolah. Tim kami yang mengelola seluruh percakapan dan follow-up dari nomor tersebut.</div>
+        <div class="imp-tag">Disiapkan Sekolah</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-num">4</div>
+        <div class="imp-title">Kunjungan Produksi</div>
+        <div class="imp-body">Tim kami kunjungi sekolah <b>2× per bulan</b>. Kegiatan sekolah berjalan <b>normal</b> — tidak perlu dipersiapkan khusus. Suasana natural menghasilkan konten terbaik.</div>
+        <div class="imp-tag">2× per Bulan</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-num">5</div>
+        <div class="imp-title">Program Guru Home Visit</div>
+        <div class="imp-body">Guru melakukan kunjungan silaturahmi ke rumah wali murid. <b>Sekolah perlu mengeluarkan surat resmi</b>. Tim Custompedia memberikan panduan dan briefing kepada guru.</div>
+        <div class="imp-tag">Surat Resmi Sekolah</div>
+      </div>
+      <div class="imp-card" style="border-color:rgba(248,189,23,.2);">
+        <div class="imp-num">6</div>
+        <div class="imp-title">SPMB — Dua Gelombang Peluang</div>
+        <div class="imp-body"><b>SD (6 Juni)</b> dan <b>SMA (21 Juni)</b> — dua momen ketika orang tua aktif mencari sekolah swasta Islam. Kami siapkan strategi khusus untuk menangkap keduanya.</div>
+        <div class="imp-tag">6 Juni + 21 Juni</div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-num">7</div>
+        <div class="imp-title">Satu Titik Koordinasi</div>
+        <div class="imp-body">Mohon tunjuk <b>tepat 1 PIC</b> dari yayasan untuk approval konten, konfirmasi jadwal, dan keputusan selama program. Satu titik = proses lebih cepat dan efisien.</div>
+        <div class="imp-tag">1 PIC Wajib</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">08 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 9: OUTPUT ═══ -->
+<section class="slide" id="s9">
+  <div class="accent-bar" style="background:var(--green);"></div>
+  <div class="inner">
+    <div class="eyebrow reveal" style="color:var(--green);">08 · Deliverables</div>
+    <h2 class="slide-title reveal d1">Yang Bapak/Ibu Terima<br>Selama Program</h2>
+    <p class="slide-sub reveal d2" style="margin-bottom:14px;">Setiap output memiliki deadline dan PIC yang bertanggung jawab.</p>
+    <div class="otable reveal d3">
+      <div class="orow ohead"><div class="c1">Output</div><div class="c2">Kapan</div><div class="c3">PIC</div></div>
+      <div class="orow"><div class="c1"><span class="dot"></span>Laporan Field Assessment</div><div class="c2">10 Juni 2026</div><div class="c3">Putri</div></div>
+      <div class="orow"><div class="c1"><span class="dot"></span>Brand Positioning Document</div><div class="c2">12 Juni 2026</div><div class="c3">Putri</div></div>
+      <div class="orow"><div class="c1"><span class="dot"></span>3-Month Action Plan</div><div class="c2">12 Juni 2026</div><div class="c3">Putri</div></div>
+      <div class="orow"><div class="c1"><span class="dot" style="background:var(--green);"></span>Preview konten untuk review</div><div class="c2">Sebelum setiap konten tayang</div><div class="c3">Rara</div></div>
+      <div class="orow"><div class="c1"><span class="dot" style="background:var(--green);"></span>Konten IG & FB tayang</div><div class="c2">Mulai 7 Juni · 4×/minggu → harian (SPMB)</div><div class="c3">Aisyah</div></div>
+      <div class="orow"><div class="c1"><span class="dot" style="background:var(--scope5);"></span>Laporan Harian PMB</div><div class="c2">Setiap hari jam 17.00 (Juni–Juli)</div><div class="c3">Aisyah</div></div>
+      <div class="orow"><div class="c1"><span class="dot" style="background:var(--scope4);"></span>Laporan Iklan Mingguan</div><div class="c2">Setiap Senin (Juni–Juli)</div><div class="c3">Daffa</div></div>
+      <div class="orow"><div class="c1"><span class="dot" style="background:var(--scope3);"></span>Laporan Insight Google Business</div><div class="c2">Awal Juli + Awal Agustus</div><div class="c3">Daffa</div></div>
+      <div class="orow"><div class="c1"><span class="dot" style="background:var(--gold);"></span>Monthly Performance Report</div><div class="c2">Awal Juli + Awal Agustus</div><div class="c3">Radhyta</div></div>
+      <div class="orow"><div class="c1"><span class="dot" style="background:var(--gold);"></span>Final Performance Report (3 bln)</div><div class="c2">31 Agustus 2026</div><div class="c3">Radhyta</div></div>
+      <div class="orow"><div class="c1"><span class="dot" style="background:var(--gold);"></span>Handover Document</div><div class="c2">31 Agustus 2026</div><div class="c3">Radhyta + Diki</div></div>
+    </div>
+  </div>
+  <div class="slide-num">09 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 10: KONTAK ═══ -->
+<section class="slide" id="s10">
+  <div class="accent-bar" style="background:var(--cyan);"></div>
+  <div class="inner">
+    <div class="eyebrow reveal">09 · Kontak Tim</div>
+    <h2 class="slide-title reveal d1">Ada Pertanyaan?<br>Kami Siap Membantu.</h2>
+    <p class="slide-sub reveal d2">Semua komunikasi resmi melalui Rara sebagai AE. Jika tidak dapat dihubungi dalam 2 jam, hubungi Radhyta langsung.</p>
+    <div class="grid-2 reveal d3" style="gap:14px;max-width:700px;">
+      <div class="card" style="border-color:rgba(9,153,205,.3);">
+        <div class="card-top" style="background:var(--cyan);"></div>
+        <div class="card-label" style="color:var(--cyan);">Koordinasi Program & Keputusan</div>
+        <div class="card-title">Radhyta</div>
+        <div class="card-body">Manager Project — untuk hal yang butuh keputusan cepat dan eskalasi</div>
+      </div>
+      <div class="card" style="border-color:rgba(248,189,23,.3);">
+        <div class="card-top" style="background:var(--gold);"></div>
+        <div class="card-label" style="color:var(--gold);">Komunikasi Harian & Dokumen</div>
+        <div class="card-title">Rara</div>
+        <div class="card-body">Account Executive — jalur komunikasi utama sehari-hari, approval konten, jadwal</div>
+      </div>
+    </div>
+    <div class="grid-2 reveal d4" style="gap:14px;max-width:700px;margin-top:12px;">
+      <div class="info-box ib-blue" style="margin-bottom:0;">
+        📧 <strong>hello@custompedia.agency</strong>
+      </div>
+      <div class="info-box ib-blue" style="margin-bottom:0;">
+        📞 <strong>0822-2617-1071</strong>
+      </div>
+    </div>
+    <div class="alert reveal d5" style="max-width:700px;margin-top:12px;">Jl. Soekarno Hatta No. 46, Semarang, Jawa Tengah 50196 · <b>@custompedia</b></div>
+  </div>
+  <div class="slide-num">10 / 11</div>
+</section>
+
+<!-- ═══ SLIDE 11: CTA / PENUTUP ═══ -->
+<section class="slide" id="s11">
+  <div class="cover-glow"></div><div class="cover-glow2"></div>
+  <div class="accent-bar" style="background:linear-gradient(var(--gold),var(--cyan));"></div>
+  <div class="inner">
+    <div class="cta-inner">
+      <div class="cta-badge reveal">Insya Allah Bersama Kita Bisa</div>
+      <div class="cta-title reveal d1">Bersama,<br>target siswa baru 2026<br>akan tercapai.</div>
+      <p class="cta-sub reveal d2">Program ini adalah tanggung jawab bersama. Semakin erat sinergi antara tim Custompedia dan SD Islam Al-Madinah, semakin besar dampaknya untuk sekolah dan keluarga murid.</p>
+      <div class="cta-contacts reveal d3">
+        <div class="cta-contact">
+          <div class="cc-role">Manager Project</div>
+          <div class="cc-name">Radhyta</div>
+        </div>
+        <div class="cta-contact">
+          <div class="cc-role">Account Executive</div>
+          <div class="cc-name">Rara</div>
+        </div>
+        <div class="cta-contact">
+          <div class="cc-role">Kontak Perusahaan</div>
+          <div class="cc-name">hello@custompedia.agency</div>
+        </div>
+      </div>
+      <div class="slide-footer reveal d4">
+        <svg viewBox="260 260 490 420" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:20px;">
+          <path fill="#f8bd17" d="M509.74,274.01h108.97v309.03h-108.97c-85.28,0-154.51-69.23-154.51-154.51h0c0-85.28,69.23-154.51,154.51-154.51h0Z"/>
+          <path fill="#0999cd" d="M747.75,503.13v.4c0,77.93-63.18,141.11-141.11,141.11h-38.92l-75.03,60.2.76-60.2h-.08v-62.45h125v-219.69c72.44,5.96,129.38,66.64,129.38,140.63h0Z"/>
+          <path fill="#007ec8" d="M618.37,362.5v219.69h-125v-220.17h113.27c3.95,0,7.86.16,11.73.48h0Z"/>
+        </svg>
+        <span class="footer-brand-txt">CUSTOMPEDIA</span>
+        <span class="footer-conf">· Program Aktivasi Digital SD Islam Al-Madinah · Konfidensial · © 2026</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">11 / 11</div>
+</section>
+
+</div><!-- .deck -->
+
+<script>
+const deck = document.getElementById('deck');
+const slides = document.querySelectorAll('.slide');
+const dotsEl = document.getElementById('dots');
+const progressEl = document.getElementById('progress');
+const hintEl = document.getElementById('hint');
+const curSlideEl = document.getElementById('curSlide');
+const totSlideEl = document.getElementById('totSlide');
+totSlideEl.textContent = slides.length;
+
+// Build dots
+slides.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.title = `Slide ${i+1}`;
+  if(i===0) b.classList.add('active');
+  b.addEventListener('click',()=>scrollTo(i));
+  dotsEl.appendChild(b);
+});
+
+function scrollTo(i){
+  slides[i].scrollIntoView({behavior:'smooth'});
+}
+
+// Intersection observer for active slide + reveals
+let currentIndex = 0;
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting && entry.intersectionRatio > .5){
+      const idx = Array.from(slides).indexOf(entry.target);
+      currentIndex = idx;
+      // Update dots
+      dotsEl.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===idx));
+      // Update counter
+      curSlideEl.textContent = idx+1;
+      // Update progress
+      progressEl.style.width = ((idx+1)/slides.length*100)+'%';
+      // Hide hint after first scroll
+      if(idx>0) hintEl.style.opacity='0';
+      // Trigger reveals
+      entry.target.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+    }
+  });
+},{threshold:.5});
+
+slides.forEach(s=>io.observe(s));
+
+// Keyboard nav
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();scrollTo(Math.min(currentIndex+1,slides.length-1));}
+  if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();scrollTo(Math.max(currentIndex-1,0));}
+});
+
+// Checklist toggle
+function toggle(el){
+  const box = el.querySelector('.cl-box');
+  const text = el.querySelector('.cl-text');
+  box.classList.toggle('checked');
+  text.classList.toggle('checked');
+}
+</script>
+</body>
+</html>
