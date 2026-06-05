@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produksi Take 8 Juni 2026 — Call Sheet, Shoot List & Koordinasi · SD Islam Al-Madinah</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 10.5pt; color: #1A1A1A;
+    background: #fff; padding: 20px;
+    max-width: 1000px; margin: 0 auto;
+  }
+
+  .header { background: #0B1929; padding: 20px 24px 16px; margin-bottom: 14px; }
+  .header h1 { font-size: 18pt; font-weight: 700; color: #F0F4FF; letter-spacing: 0.5px; }
+  .header .tagline { font-size: 9.5pt; color: #f8bd17; margin-top: 5px; font-style: italic; }
+  .header p.sub { font-size: 9pt; color: #8A9BC0; margin-top: 3px; }
+
+  .section-title {
+    background: #0B1929; color: #fff; font-size: 8.5pt; font-weight: 700;
+    text-align: center; padding: 6px 12px; text-transform: uppercase;
+    letter-spacing: 1px; margin: 16px 0 4px;
+  }
+  .sub-head { font-family: 'Segoe UI', sans-serif; font-size: 11pt; font-weight: 700; color: #0B1929; margin: 12px 0 4px; padding-bottom: 4px; border-bottom: 2px solid #0999cd; }
+
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  .info-table tr:nth-child(odd)  { background: #F4F7FC; }
+  .info-table tr:nth-child(even) { background: #fff; }
+  .info-table td { padding: 6px 10px; font-size: 9pt; border-bottom: 1px solid #DCE3F0; vertical-align: middle; }
+  .info-table td:first-child { width: 200px; font-size: 7.5pt; font-weight: 700; color: #6B7DA3; text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-table td:last-child { font-weight: 700; color: #1A1A1A; }
+  .blank { color: #b06a00; font-style: italic; font-weight: 700; }
+
+  /* RISK BOX */
+  .risk-box { background: #FFF3CD; border: 1px solid #f8e3a0; border-left: 4px solid #f8bd17; padding: 12px 16px; margin-bottom: 8px; }
+  .risk-box .r-title { font-size: 8.5pt; font-weight: 700; color: #8a6800; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 5px; }
+  .risk-box ul { list-style: none; }
+  .risk-box li { font-size: 8.5pt; color: #5a4a00; line-height: 1.6; padding-left: 14px; position: relative; margin-bottom: 4px; }
+  .risk-box li::before { content: "⚠"; position: absolute; left: 0; color: #c79400; }
+  .risk-box li strong { color: #6e4a00; }
+
+  /* CALL SHEET TIMELINE */
+  .cs-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; table-layout: fixed; }
+  .cs-table th {
+    background: #0B1929; color: #F0F4FF; font-size: 7.5pt; font-weight: 700;
+    text-align: left; padding: 7px 8px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .cs-table th:nth-child(1) { width: 13%; }
+  .cs-table th:nth-child(2) { width: 25%; }
+  .cs-table th:nth-child(3) { width: 18%; }
+  .cs-table th:nth-child(4) { width: 24%; }
+  .cs-table th:nth-child(5) { width: 20%; }
+  .cs-table td { padding: 8px; font-size: 8pt; vertical-align: top; border: 1px solid #DCE3F0; line-height: 1.55; }
+  .cs-table tr:nth-child(odd)  td { background: #F4F7FC; }
+  .cs-table tr:nth-child(even) td { background: #fff; }
+  .cs-table tr.ibadah td { background: #EAF3EE; }
+  .cs-table tr.locked td { background: #FFF3CD; }
+  .cs-time { font-weight: 700; color: #0B1929; font-size: 8.5pt; }
+  .cs-act { font-weight: 700; color: #0B1929; }
+  .tag { display: inline-block; font-size: 6pt; font-weight: 700; padding: 1px 5px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.3px; margin-top: 3px; }
+  .tag.lock { background: #f8bd17; color: #0B1929; }
+  .tag.ibd { background: #4A6741; color: #fff; }
+  .tag.flex { background: #0999cd; color: #fff; }
+
+  /* SHOOT LIST */
+  .sl-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; table-layout: fixed; }
+  .sl-table th {
+    background: #0B1929; color: #F0F4FF; font-size: 7.5pt; font-weight: 700;
+    text-align: left; padding: 7px 8px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .sl-table th:nth-child(1) { width: 20%; }
+  .sl-table th:nth-child(2) { width: 26%; }
+  .sl-table th:nth-child(3) { width: 19%; }
+  .sl-table th:nth-child(4) { width: 16%; }
+  .sl-table th:nth-child(5) { width: 19%; }
+  .sl-table td { padding: 8px; font-size: 8pt; vertical-align: top; border: 1px solid #DCE3F0; line-height: 1.55; }
+  .sl-table tr:nth-child(even) td { background: #F4F7FC; }
+  .sl-block td { background: #0F2040 !important; color: #F0F4FF; font-weight: 700; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.4px; padding: 6px 8px; }
+  .sl-block .blk-time { color: #f8bd17; }
+  .sl-name { font-weight: 700; color: #0B1929; display: block; margin-bottom: 2px; }
+  .sl-deliv { font-size: 7.5pt; color: #0b5a86; line-height: 1.5; }
+  .audio-pill { display: inline-block; font-size: 6.5pt; font-weight: 700; padding: 1px 5px; border-radius: 3px; text-transform: uppercase; margin-top: 3px; }
+  .audio-pill.nomusic { background: #EAF3EE; color: #2e5340; border: 1px solid #cfe3d6; }
+  .audio-pill.mic { background: #EAF1FB; color: #1B4F8A; border: 1px solid #c3d6f0; }
+  .audio-pill.ambient { background: #F4F7FC; color: #5a6a7a; border: 1px solid #DCE3F0; }
+
+  /* COORDINATION */
+  .coord-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; table-layout: fixed; }
+  .coord-table th {
+    background: #0B1929; color: #F0F4FF; font-size: 7.5pt; font-weight: 700;
+    text-align: left; padding: 7px 8px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .coord-table th:nth-child(1) { width: 30%; }
+  .coord-table th:nth-child(2) { width: 18%; }
+  .coord-table th:nth-child(3) { width: 52%; }
+  .coord-table td { padding: 8px; font-size: 8.5pt; vertical-align: top; border: 1px solid #DCE3F0; line-height: 1.55; }
+  .coord-table tr:nth-child(even) td { background: #F4F7FC; }
+  .coord-table .role { font-weight: 700; color: #0B1929; }
+  .coord-table .count { text-align: center; font-weight: 700; color: #0999cd; }
+
+  .box { border: 1px solid #DCE3F0; border-left: 4px solid #0B1929; background: #F4F7FC; padding: 12px 16px; margin-bottom: 6px; }
+  .box ul { list-style: none; }
+  .box li { font-size: 8.5pt; color: #1A1A1A; line-height: 1.6; padding-left: 12px; position: relative; margin-bottom: 3px; }
+  .box li::before { content: "—"; position: absolute; left: 0; color: #0999cd; font-weight: 700; }
+  .box li strong { color: #0B1929; }
+
+  .box.green { border-left-color: #4A6741; }
+  .box.green li::before { color: #4A6741; }
+
+  .perm-box { background: #FFF8E6; border: 1px solid #f8e3a0; border-left: 4px solid #f8bd17; padding: 12px 16px; margin-bottom: 6px; }
+  .perm-box ul { list-style: none; }
+  .perm-box li { font-size: 8.5pt; color: #3A3A3A; line-height: 1.6; padding-left: 16px; position: relative; margin-bottom: 4px; }
+  .perm-box li::before { content: "☐"; position: absolute; left: 0; color: #c79400; font-weight: 700; }
+  .perm-box li strong { color: #8a6800; }
+
+  .footer { text-align: center; font-size: 7.5pt; color: #9AA8C4; padding: 10px 0 4px; border-top: 1px solid #DCE3F0; margin-top: 14px; }
+
+  @media (max-width: 700px) {
+    .cs-table, .sl-table, .coord-table { font-size: 7.5pt; }
+  }
+  @media print {
+    body { padding: 0; font-size: 9pt; }
+    .header, .section-title, .cs-table th, .sl-table th, .coord-table th,
+    .cs-table tr.ibadah td, .cs-table tr.locked td, .sl-block td, .tag, .audio-pill,
+    .risk-box, .perm-box, .box.green { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-title { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>DOKUMEN PRODUKSI — TAKE 8 JUNI 2026</h1>
+  <div class="tagline">Call Sheet · Shoot List · Koordinasi Sekolah — 15 Konten Instagram</div>
+  <p class="sub">SD ISLAM AL-MADINAH &times; CUSTOMPEDIA</p>
+</div>
+
+<!-- OVERVIEW -->
+<div class="section-title">Ringkasan Produksi</div>
+<table class="info-table">
+  <tr><td>Tanggal Take</td><td>Senin, 8 Juni 2026 — SATU HARI (semua 15 konten IG)</td></tr>
+  <tr><td>Tim di Lokasi</td><td>06.30 WIB (setup sebelum kegiatan sekolah mulai)</td></tr>
+  <tr><td>Momen Terikat Waktu</td><td>07.00 Doa Bersama / Tilawah · 08.00 Sholat Dhuha Berjamaah</td></tr>
+  <tr><td>Lokasi</td><td>SD Islam Al-Madinah, Ungaran Timur — <span class="blank">[ruang persis dikonfirmasi sekolah]</span></td></tr>
+  <tr><td>PIC Lapangan (Custompedia)</td><td><span class="blank">[nama] — Project Officer / logistik</span></td></tr>
+  <tr><td>PIC Sekolah</td><td><span class="blank">[nama + no. HP — diisi sekolah]</span></td></tr>
+  <tr><td>Pendekatan</td><td>Dikelompokkan per <strong>setup</strong> (bukan per konten) — 1 sesi melayani banyak deliverable</td></tr>
+</table>
+
+<!-- RISK -->
+<div class="risk-box">
+  <span class="r-title">⚠️ Catatan Realistis Jadwal — Baca Dulu</span>
+  <ul>
+    <li><strong>15 konten dalam 1 pagi itu padat.</strong> Yang paling berisiko makan waktu: 4 konten beralur (Santun Guru, Belajar Bersyukur, Challenge Ayat, Senyum &amp; Alasan) — perlu setup + banyak take + anak yang bisa akting/bicara.</li>
+    <li><strong>Konten ibadah TIDAK bisa diulang &amp; terkunci waktu:</strong> Tahsin (saat tilawah 07.00) &amp; Dhuha (08.00) harus ditangkap saat momennya. Ini prioritas #1 — jangan sampai terlewat demi konten lain.</li>
+    <li><strong>Urutan prioritas kalau waktu mepet:</strong> (1) Dhuha &amp; Tahsin — terkunci momen; (2) Setor hafalan + foto-foto posed; (3) Mini-drama. Kalau mini-drama tak selesai semua hari ini, sisakan yang paling siap talent-nya — sisanya pertimbangkan take susulan.</li>
+    <li><strong>Anak punya jam pelajaran.</strong> Menarik anak untuk mini-drama/wawancara perlu izin guru kelas — koordinasikan dengan sekolah agar tidak ganggu KBM.</li>
+    <li><strong>Kartu ayat</strong> (Santun Guru &amp; Belajar Bersyukur) menunggu verifikasi teks Arab dari ustadz — ini urusan pasca-produksi, tidak menghambat shoot, tapi jangan finalisasi kartunya sebelum diverifikasi.</li>
+  </ul>
+</div>
+
+<!-- ═══════════ CALL SHEET ═══════════ -->
+<div class="section-title">Bagian 1 — Call Sheet (Timeline 8 Juni)</div>
+<table class="cs-table">
+  <thead>
+    <tr>
+      <th>Waktu</th>
+      <th>Aktivitas / Blok</th>
+      <th>Lokasi</th>
+      <th>Talent Dibutuhkan</th>
+      <th>Catatan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="cs-time">06.30</td>
+      <td class="cs-act">Tim tiba &amp; setup<span class="tag flex">Persiapan</span></td>
+      <td>Titik kumpul sekolah</td>
+      <td>— (kru saja)</td>
+      <td>Cek alat, kamera, mic, baterai. Briefing kru singkat.</td>
+    </tr>
+    <tr>
+      <td class="cs-time">06.45</td>
+      <td class="cs-act">Koordinasi PIC sekolah</td>
+      <td>Ruang guru / lobi</td>
+      <td>PIC sekolah</td>
+      <td>Konfirmasi talent siap, ruang, izin anak. Pegang daftar anak yang BOLEH tampil.</td>
+    </tr>
+    <tr class="ibadah">
+      <td class="cs-time">07.00–07.45</td>
+      <td class="cs-act">BLOK A — Tilawah / Doa Bersama<span class="tag ibd">Momen ibadah</span><span class="tag lock">Terkunci</span></td>
+      <td>Ruang tilawah / aula</td>
+      <td>Anak yang ikut tilawah (natural, tanpa diatur)</td>
+      <td><strong>Tangkap Tahsin (anak baca Qur'an) + foto mengaji.</strong> Rekam candid, jangan ganggu. Mic clip-on ke 1–2 anak yang bacaannya jelas.</td>
+    </tr>
+    <tr>
+      <td class="cs-time">07.45–08.00</td>
+      <td class="cs-act">Reposisi ke area sholat</td>
+      <td>Menuju musholla</td>
+      <td>—</td>
+      <td>Siapkan angle wide untuk dhuha. Cek posisi non-mengganggu.</td>
+    </tr>
+    <tr class="ibadah">
+      <td class="cs-time">08.00–08.30</td>
+      <td class="cs-act">BLOK B — Sholat Dhuha Berjamaah<span class="tag ibd">Momen ibadah</span><span class="tag lock">Sekali jalan</span></td>
+      <td>Musholla / aula sholat</td>
+      <td>Jamaah dhuha (natural)</td>
+      <td><strong>Dhuha video + foto sholat.</strong> TIDAK bisa diulang — tangkap atmosfer dari jarak yang tidak mengganggu. Ambient asli, tanpa musik.</td>
+    </tr>
+    <tr>
+      <td class="cs-time">08.30–09.00</td>
+      <td class="cs-act">BLOK C — Setor Hafalan<span class="tag flex">Fleksibel</span></td>
+      <td>Sudut tenang / kelas</td>
+      <td>1 anak (hafalan lancar) + 1 guru pembina</td>
+      <td>Audio setoran jernih (mic), tanpa musik. Detail buku setoran. Jangan ganggu konsentrasi.</td>
+    </tr>
+    <tr>
+      <td class="cs-time">09.00–10.00</td>
+      <td class="cs-act">BLOK D + E — Mini-Drama<span class="tag flex">Zona risiko</span></td>
+      <td>Koridor / kelas / area makan</td>
+      <td>D: 2 anak + 1 guru · E: 2 anak</td>
+      <td><strong>Santun Guru + Belajar Bersyukur.</strong> Beralur, banyak take, mic. Anak ditarik dari kelas — koordinasi guru.</td>
+    </tr>
+    <tr>
+      <td class="cs-time">10.00–10.45</td>
+      <td class="cs-act">BLOK F + G — Wawancara Anak<span class="tag flex">Zona risiko</span></td>
+      <td>Area sekolah yang rapi</td>
+      <td>F: 1 host + 3 teman · G: 4–6 anak</td>
+      <td><strong>Challenge Ayat + Senyum &amp; Alasan.</strong> Anak bicara — audio inti, mic. Jawaban spontan, jangan disodori.</td>
+    </tr>
+    <tr>
+      <td class="cs-time">10.45–12.00</td>
+      <td class="cs-act">BLOK H — Foto Posed (Desain)<span class="tag flex">Fleksibel</span></td>
+      <td>Gerbang/pintu, halaman, kelas</td>
+      <td>Beberapa anak + guru (lihat shoot list)</td>
+      <td>Salim guru, anak mengintip pintu/gerbang, berbagi/menolong, kebersamaan. Melayani 7 desain/carousel.</td>
+    </tr>
+    <tr>
+      <td class="cs-time">12.00</td>
+      <td class="cs-act">Wrap &amp; buffer</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Cek kelengkapan footage vs shoot list sebelum bubar. Buffer untuk overrun.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ═══════════ SHOOT LIST ═══════════ -->
+<div class="section-title">Bagian 2 — Shoot List (per Setup → Konten yang Dilayani)</div>
+<table class="sl-table">
+  <thead>
+    <tr>
+      <th>Shot / Setup</th>
+      <th>Untuk Konten</th>
+      <th>Talent</th>
+      <th>Lokasi</th>
+      <th>Properti &amp; Audio</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <tr class="sl-block"><td colspan="5">BLOK A — <span class="blk-time">07.00 Tilawah (candid, momen terikat)</span></td></tr>
+    <tr>
+      <td><span class="sl-name">Anak mengaji / baca Qur'an</span>Close-up tangan &amp; mushaf, wajah khusyuk, wide ruang tilawah</td>
+      <td class="sl-deliv">• 10 Jun – Anak Baca Al-Qur'an Lancar (Tahsin)<br>• 15 Jun – Carousel Jalur (foto mengaji)<br>• 22 Jun – Kenapa Al-Madinah (slide Tahsin)<br>• 12 Jun – Kabar Buruk vs Baik (slide mengaji)</td>
+      <td>Anak yang ikut tilawah (natural)</td>
+      <td>Ruang tilawah / aula</td>
+      <td>Mushaf <span class="audio-pill nomusic">Tanpa musik</span> <span class="audio-pill mic">Mic clip-on</span></td>
+    </tr>
+
+    <tr class="sl-block"><td colspan="5">BLOK B — <span class="blk-time">08.00 Sholat Dhuha (candid, sekali jalan)</span></td></tr>
+    <tr>
+      <td><span class="sl-name">Sholat dhuha berjamaah</span>Merapikan saf, wide barisan, detail gerakan, suasana pasca-salam</td>
+      <td class="sl-deliv">• 23 Jun – Sholat Dhuha Berjamaah<br>• 22 Jun – Kenapa Al-Madinah (slide ibadah)</td>
+      <td>Jamaah dhuha (natural)</td>
+      <td>Musholla / aula sholat</td>
+      <td>— <span class="audio-pill ambient">Ambient asli</span> <span class="audio-pill nomusic">Tanpa musik</span></td>
+    </tr>
+
+    <tr class="sl-block"><td colspan="5">BLOK C — <span class="blk-time">08.30 Setor Hafalan</span></td></tr>
+    <tr>
+      <td><span class="sl-name">Setor hafalan ke guru</span>Anak siap, close-up khusyuk, detail jari guru di buku setoran, momen lega</td>
+      <td class="sl-deliv">• 18 Jun – Setor Hafalan ke Guru</td>
+      <td>1 anak (lancar) + 1 guru pembina</td>
+      <td>Sudut tenang / kelas</td>
+      <td>Buku setoran, mushaf <span class="audio-pill nomusic">Tanpa musik</span> <span class="audio-pill mic">Mic clip-on</span></td>
+    </tr>
+
+    <tr class="sl-block"><td colspan="5">BLOK D — <span class="blk-time">09.00 Mini-Drama: Santun Guru</span></td></tr>
+    <tr>
+      <td><span class="sl-name">Adegan adab beralur</span>Memanggil cuek → diingatkan → menghampiri sopan → guru menjawab ramah</td>
+      <td class="sl-deliv">• 17 Jun – Berbicara Santun kepada Guru<br><em style="color:#8a6800">(kartu ayat menyusul dari ustadz)</em></td>
+      <td>2 anak (bisa akting) + 1 guru (bersedia akting ramah)</td>
+      <td>Koridor / kelas</td>
+      <td>Buku (prop pemicu) <span class="audio-pill mic">Mic — ada dialog</span></td>
+    </tr>
+
+    <tr class="sl-block"><td colspan="5">BLOK E — <span class="blk-time">09.30 Mini-Drama: Belajar Bersyukur</span></td></tr>
+    <tr>
+      <td><span class="sl-name">Adegan bersyukur beralur</span>Cemberut ringan → diingatkan teman → sadar &amp; ceria → makan bareng</td>
+      <td class="sl-deliv">• 24 Jun – Belajar Bersyukur (series)<br><em style="color:#8a6800">(kartu ayat menyusul dari ustadz)</em></td>
+      <td>2 anak (bisa akting)</td>
+      <td>Area makan / kelas</td>
+      <td>Bekal (nasi + telur) <span class="audio-pill mic">Mic — ada dialog</span></td>
+    </tr>
+
+    <tr class="sl-block"><td colspan="5">BLOK F — <span class="blk-time">10.00 Wawancara: Challenge Ayat</span></td></tr>
+    <tr>
+      <td><span class="sl-name">Wawancara antar-teman</span>Host buka → tanya 3 teman bergantian (surah favorit/pertama dihafal) → penutup</td>
+      <td class="sl-deliv">• 20 Jun – Challenge Ayat Antar-Teman</td>
+      <td>1 host ekspresif + 3 teman</td>
+      <td>Area sekolah rapi</td>
+      <td>— <span class="audio-pill mic">Mic — dialog inti</span></td>
+    </tr>
+
+    <tr class="sl-block"><td colspan="5">BLOK G — <span class="blk-time">10.20 Wawancara: Senyum &amp; Alasan</span></td></tr>
+    <tr>
+      <td><span class="sl-name">Baca kertas → senyum → alasan</span>Potret cepat tiap anak → buka kertas → senyum &amp; sebut alasan → kebersamaan</td>
+      <td class="sl-deliv">• 13 Jun – Senyum &amp; Ceritakan Alasannya</td>
+      <td>4–6 anak (nyaman bicara)</td>
+      <td>Ruang / area teduh</td>
+      <td>Kertas terlipat (tim siapkan) <span class="audio-pill mic">Mic — suara anak inti</span></td>
+    </tr>
+
+    <tr class="sl-block"><td colspan="5">BLOK H — <span class="blk-time">10.45 Foto Posed (melayani 7 desain/carousel)</span></td></tr>
+    <tr>
+      <td><span class="sl-name">Salim / cium tangan guru</span>Momen nyata, hangat</td>
+      <td class="sl-deliv">• 19 Jun – #BekalJumatHebat: Adab Cium Tangan<br>• 12 Jun – Kabar Buruk vs Baik (slide salim)</td>
+      <td>Anak + guru</td>
+      <td>Koridor / pintu kelas</td>
+      <td>— <span class="audio-pill ambient">Foto</span></td>
+    </tr>
+    <tr>
+      <td><span class="sl-name">Anak mengintip dari pintu/gerbang</span>Beberapa anak seragam, pose ramah, ceria mengundang</td>
+      <td class="sl-deliv">• 8 Jun – SPMB "Masih Dibuka"<br>• 25 Jun – SPMB "Kakak Tunggu Adik"</td>
+      <td>Beberapa anak (kakak kelas, seragam)</td>
+      <td>Gerbang / pintu utama</td>
+      <td>— <span class="audio-pill ambient">Foto</span></td>
+    </tr>
+    <tr>
+      <td><span class="sl-name">Anak menolong / berbagi</span>Menolong teman, berbagi — teduh</td>
+      <td class="sl-deliv">• 26 Jun – #BekalJumatHebat: Kebaikan Kembali<br>• 12 Jun – Kabar Buruk vs Baik (slide antre/berbagi)</td>
+      <td>Beberapa anak</td>
+      <td>Kelas / halaman</td>
+      <td>— <span class="audio-pill ambient">Foto</span></td>
+    </tr>
+    <tr>
+      <td><span class="sl-name">Kebersamaan anak–guru</span>Suasana hangat, kekeluargaan</td>
+      <td class="sl-deliv">• 22 Jun – Kenapa Al-Madinah (slide lingkungan)<br>• 12 Jun – Kabar Buruk vs Baik (cover/penutup)<br>• 27 Jun – Reels "Satu Jalur" (montase existing)</td>
+      <td>Anak + guru</td>
+      <td>Halaman / kelas</td>
+      <td>— <span class="audio-pill ambient">Foto/footage</span></td>
+    </tr>
+
+  </tbody>
+</table>
+
+<div class="box">
+  <ul>
+    <li><strong>Reels "Satu Jalur, Sampai Jauh"</strong> sebagian besar pakai <strong>footage existing + motion grafis</strong> — tidak butuh shoot khusus, cukup montase mengaji &amp; kebersamaan dari Blok A &amp; H.</li>
+    <li><strong>SPMB single feed</strong> &amp; <strong>carousel</strong> dirakit dari foto Blok H — pastikan stok cukup &amp; variatif (beberapa angle, beberapa anak) sebelum bubar.</li>
+  </ul>
+</div>
+
+<!-- ═══════════ KOORDINASI SEKOLAH ═══════════ -->
+<div class="section-title">Bagian 3 — Lembar Koordinasi Sekolah (untuk dikirim ke pihak sekolah)</div>
+<p style="font-size:9pt;color:#3A3A3A;line-height:1.7;margin:6px 0 10px;">Mohon bantuan pihak sekolah menyiapkan hal-hal berikut untuk take <strong>Senin, 8 Juni 2026</strong>. Tim Custompedia tiba <strong>06.30</strong>. Nama anak &amp; guru ditentukan oleh sekolah sesuai kriteria di bawah.</p>
+
+<div class="sub-head">A. Kebutuhan Talent (sekolah yang menunjuk — anak boleh rangkap peran)</div>
+<p style="font-size:8.5pt;color:#3A3A3A;line-height:1.6;margin:4px 0 8px;">Tidak perlu anak berbeda untuk tiap blok. Cukup <strong>± 6 anak inti + 1–2 guru</strong>; satu anak bisa mengisi beberapa blok sepanjang waktunya tidak bentrok. Di luar itu, tilawah &amp; dhuha pakai anak yang memang ikut kegiatan (massal, candid).</p>
+<table class="coord-table">
+  <thead>
+    <tr><th>Talent</th><th>Blok yang Diisi</th><th>Kriteria</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="role">Anak 1 (host)</td><td class="count">F · G · H</td><td>Paling pede &amp; ekspresif (host Challenge Ayat). Bisa juga jadi salah satu anak Senyum &amp; Alasan + foto.</td></tr>
+    <tr><td class="role">Anak 2</td><td class="count">D · F · G · H</td><td>Bisa akting ringan (Santun Guru: cuek→sopan). Merangkap teman Challenge + Senyum &amp; foto.</td></tr>
+    <tr><td class="role">Anak 3</td><td class="count">D · E · G · H</td><td>Bisa akting (Santun Guru / Belajar Bersyukur). Merangkap Senyum &amp; foto.</td></tr>
+    <tr><td class="role">Anak 4</td><td class="count">E · F · G · H</td><td>Bisa akting (Belajar Bersyukur). Merangkap teman Challenge + Senyum &amp; foto.</td></tr>
+    <tr><td class="role">Anak 5</td><td class="count">C · G · H</td><td>Hafalan lancar &amp; khusyuk (Setor Hafalan). Merangkap Senyum &amp; foto.</td></tr>
+    <tr><td class="role">Anak 6</td><td class="count">F · G · H</td><td>Teman Challenge + Senyum &amp; Alasan + foto posed.</td></tr>
+    <tr><td class="role">Guru A</td><td class="count">C · D · H</td><td>Guru pembina (Setor Hafalan) + bisa akting ramah (Santun Guru) + foto salim.</td></tr>
+    <tr><td class="role">Guru B (opsional)</td><td class="count">H</td><td>Untuk variasi foto kebersamaan / salim, bila perlu.</td></tr>
+    <tr><td class="role">Anak tilawah (massal)</td><td class="count">A</td><td>Yang memang ikut tilawah pagi — candid, tidak diatur.</td></tr>
+    <tr><td class="role">Jamaah dhuha (massal)</td><td class="count">B</td><td>Jamaah dhuha biasa — candid, tidak diatur.</td></tr>
+  </tbody>
+</table>
+<p style="font-size:7.5pt;color:#6B7DA3;margin:2px 0 8px;">Kode blok: A Tilawah · B Dhuha · C Setor Hafalan · D Santun Guru · E Belajar Bersyukur · F Challenge Ayat · G Senyum &amp; Alasan · H Foto Posed. Untuk Senyum &amp; Alasan (Blok G) idealnya 4–6 anak tampil — gabungan Anak 1–6 sudah cukup.</p>
+
+<div class="sub-head">B. Wardrobe — Anak Bawa Baju Apa (detail diisi sekolah)</div>
+<table class="coord-table">
+  <thead>
+    <tr><th>Talent / Blok</th><th>Kategori Busana</th><th>Detail / Warna (diisi sekolah)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="role">Anak 1–6 — Blok D, E, F, G (mini-drama &amp; wawancara)</td><td>Busana muslim rapi</td><td><span class="blank">[ diisi sekolah ]</span></td></tr>
+    <tr><td class="role">Anak 5 — Blok C (setor hafalan)</td><td>Busana muslim rapi</td><td><span class="blank">[ diisi sekolah ]</span></td></tr>
+    <tr><td class="role">Anak — Blok H: foto pintu/gerbang (SPMB)</td><td>Seragam sekolah rapi</td><td><span class="blank">[ seragam hari apa? — diisi sekolah ]</span></td></tr>
+    <tr><td class="role">Anak — Blok H: salim, berbagi, kebersamaan</td><td>Rapi (seragam / muslim)</td><td><span class="blank">[ diisi sekolah ]</span></td></tr>
+    <tr><td class="role">Guru A &amp; B — Blok C, D, H</td><td>Busana guru rapi</td><td><span class="blank">[ diisi sekolah ]</span></td></tr>
+    <tr><td class="role">Anak tilawah &amp; jamaah dhuha — Blok A, B</td><td>Pakaian kegiatan hari itu (natural)</td><td>Tidak perlu ganti — apa adanya saat kegiatan</td></tr>
+  </tbody>
+</table>
+<p style="font-size:7.5pt;color:#6B7DA3;margin:2px 0 8px;">Bawa cadangan 1 set bila memungkinkan, untuk jaga-jaga (noda/kusut). Hindari motif/logo mencolok yang bukan identitas sekolah.</p>
+
+<div class="sub-head">C. Kebutuhan Lokasi (sekolah konfirmasi ruang persisnya)</div>
+<div class="box">
+  <ul>
+    <li><strong>Ruang tilawah / aula</strong> — untuk Blok A (07.00)</li>
+    <li><strong>Musholla / tempat sholat dhuha</strong> — untuk Blok B (08.00)</li>
+    <li><strong>Sudut tenang / kelas kosong</strong> — untuk setor hafalan (audio perlu sepi)</li>
+    <li><strong>Koridor &amp; kelas</strong> — untuk mini-drama &amp; foto salim</li>
+    <li><strong>Area makan</strong> — untuk adegan bekal (Belajar Bersyukur)</li>
+    <li><strong>Gerbang / pintu utama</strong> — untuk foto SPMB (anak mengintip)</li>
+    <li><strong>Halaman / area kebersamaan</strong> — untuk foto kebersamaan &amp; montase</li>
+  </ul>
+</div>
+
+<div class="sub-head">D. Properti</div>
+<table class="coord-table">
+  <thead><tr><th>Properti</th><th>Disiapkan</th><th>Keterangan</th></tr></thead>
+  <tbody>
+    <tr><td class="role">Mushaf Al-Qur'an</td><td class="count">Sekolah</td><td>Untuk tilawah &amp; setoran — kondisi rapi.</td></tr>
+    <tr><td class="role">Buku setoran hafalan</td><td class="count">Sekolah</td><td>Yang biasa dipakai — ditampilkan detail.</td></tr>
+    <tr><td class="role">Bekal (nasi + telur)</td><td class="count">Sekolah / Tim</td><td>Konfirmasi siapa yang menyiapkan.</td></tr>
+    <tr><td class="role">Kertas terlipat</td><td class="count">Tim Custompedia</td><td>Untuk Senyum &amp; Alasan — tim yang siapkan.</td></tr>
+    <tr><td class="role">Seragam rapi</td><td class="count">Sekolah</td><td>Anak yang difoto pakai seragam yang rapi &amp; bersih.</td></tr>
+  </tbody>
+</table>
+
+<div class="sub-head">E. Izin &amp; Adab (checklist sekolah)</div>
+<div class="perm-box">
+  <ul>
+    <li><strong>Daftar anak yang BOLEH tampil</strong> — siapkan; anak yang orang tuanya menarik izin JANGAN dimasukkan ke shot mana pun.</li>
+    <li><strong>Izin anak yang bersuara</strong> — untuk Challenge Ayat, Senyum &amp; Alasan, &amp; mini-drama, anak akan terdengar bicara. Pastikan izin tampil <em>dan</em> bersuara dari orang tua.</li>
+    <li><strong>Guru yang bersedia tampil</strong> — sekolah menunjuk guru aktif yang bersedia (untuk Santun Guru, setoran, foto salim).</li>
+    <li><strong>Izin guru kelas</strong> — untuk menarik anak dari jam pelajaran saat mini-drama/wawancara, agar tidak mengganggu KBM.</li>
+    <li><strong>Adab tampil</strong> — anak tampil hormat &amp; wajar (busana rapi); hindari merekam anak saat menangis/berantakan.</li>
+  </ul>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Confidential — © CUSTOMPEDIA 2026. All rights reserved &nbsp;|&nbsp; Prepared for SD Islam Al-Madinah — Take 8 Juni 2026
+</div>
+
+</body>
+</html>
